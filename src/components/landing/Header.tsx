@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Car, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
 
 type HeaderProps = {
   content: {
@@ -19,7 +18,7 @@ export default function Header({ content }: HeaderProps) {
       <div className="container flex h-14 max-w-screen-2xl items-center">
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <Car className="h-6 w-6 text-primary" />
-          <span className="hidden font-bold sm:inline-block">{content.logo}</span>
+          <span className="font-bold sm:inline-block">{content.logo}</span>
         </Link>
         <nav className="hidden flex-1 items-center gap-6 text-sm md:flex">
           {content.nav.map((item) => (
