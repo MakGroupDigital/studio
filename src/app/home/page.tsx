@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Bell, Heart, Home, Search, Settings, SlidersHorizontal, Star, MessageCircle, HeartPulse, MapPin } from 'lucide-react';
+import { Bell, Heart, Home, Search, Settings, SlidersHorizontal, Star, MessageCircle, HeartPulse, MapPin, ShoppingCart, Tag, Wrench, KeyRound, ShieldCheck, School } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
@@ -9,11 +9,13 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const brands = [
-  { name: 'Cadillac', imageId: 'logo-cadillac' },
-  { name: 'Tesla', imageId: 'logo-tesla' },
-  { name: 'BMW', imageId: 'logo-bmw' },
-  { name: 'Mazda', imageId: 'logo-mazda' },
+const services = [
+  { name: 'Achat', icon: ShoppingCart },
+  { name: 'Vente', icon: Tag },
+  { name: 'Pièces', icon: Wrench },
+  { name: 'Location', icon: KeyRound },
+  { name: 'Assurance', icon: ShieldCheck },
+  { name: 'Auto-école', icon: School },
 ];
 
 const popularCars = [
@@ -81,22 +83,21 @@ export default function HomePage() {
               </Button>
             </div>
 
-            {/* Brands */}
-            <div className="flex justify-around items-center mb-8">
-              {brands.map((brand) => {
-                const brandImage = PlaceHolderImages.find(p => p.id === brand.imageId);
+            {/* Services */}
+            <div className="grid grid-cols-3 gap-4 mb-8 text-center">
+              {services.map((service) => {
+                const Icon = service.icon;
                 return (
-                  <div key={brand.name} className="flex flex-col items-center gap-2">
-                    <div className="w-16 h-16 rounded-full bg-gray-800 flex items-center justify-center">
-                      {brandImage && (
-                        <Image src={brandImage.imageUrl} alt={brand.name} width={40} height={40} className="filter-brightness-0 filter-invert" data-ai-hint={brandImage.imageHint}/>
-                      )}
-                    </div>
-                    <span className="text-xs font-medium">{brand.name}</span>
+                  <div key={service.name} className="flex flex-col items-center gap-2">
+                    <Button variant="outline" size="icon" className="w-16 h-16 rounded-2xl bg-gray-100 dark:bg-gray-800 border-none">
+                       <Icon className="h-8 w-8 text-gray-600 dark:text-gray-300" />
+                    </Button>
+                    <span className="text-xs font-medium">{service.name}</span>
                   </div>
                 );
               })}
             </div>
+
 
             {/* Popular Cars */}
             <div>
