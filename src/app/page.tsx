@@ -63,7 +63,7 @@ export default function WelcomePage() {
             onClick={handleGoClick}
             style={{ backgroundColor: 'white', color: 'black' }}
           >
-            <span className="text-lg font-bold">Go</span>
+            <span className="text-lg font-bold">Aller</span>
             <span className="bg-gray-200 rounded-full p-2">
               <ChevronRight className="h-6 w-6 text-gray-500" />
             </span>

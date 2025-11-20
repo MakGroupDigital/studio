@@ -37,7 +37,7 @@ export default function HomePage() {
           <CardContent className="flex items-center justify-between p-3">
              <div className="flex items-center gap-2">
                 <MapPin className="h-5 w-5 text-muted-foreground" />
-                <span className="font-medium text-sm">Kinshasa, DRC</span>
+                <span className="font-medium text-sm">Kinshasa, RDC</span>
              </div>
              {userAvatar && (
                 <Avatar className="h-10 w-10">
@@ -63,7 +63,7 @@ export default function HomePage() {
                     </Avatar>
                 )}
                 <div>
-                  <p className="text-xs text-muted-foreground">Welcome 👋</p>
+                  <p className="text-xs text-muted-foreground">Bienvenue 👋</p>
                   <p className="font-bold text-lg">Shahinur Rahman</p>
                 </div>
               </div>
@@ -102,9 +102,9 @@ export default function HomePage() {
             {/* Popular Cars */}
             <div>
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-bold font-headline">Popular Car</h2>
+                <h2 className="text-xl font-bold font-headline">Voitures Populaires</h2>
                 <Link href="#" className="text-sm font-medium text-primary hover:underline">
-                  View All
+                  Voir tout
                 </Link>
               </div>
               <div className="grid grid-cols-2 gap-4">
