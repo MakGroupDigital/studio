@@ -49,10 +49,10 @@ export default function WelcomePage() {
       <div className="relative z-10 flex flex-1 flex-col justify-between p-8 -mt-16">
         <div>
           <h1 className="text-4xl font-bold text-white font-headline">
-            Anytime, anywhere
+            Zua-Car
           </h1>
           <p className="mt-4 max-w-sm text-gray-300">
-            Your reliable partner for getting around the city. With our convenient taxi app, you can always reach your destination quickly and comfortably.
+            Votre plateforme automobile tout-en-un en RDC pour la location, l'achat, l'assurance et l'entretien.
           </p>
         </div>
 
