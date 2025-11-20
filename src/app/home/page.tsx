@@ -74,7 +74,7 @@ export default function HomePage() {
             <div className="flex items-center gap-3 mb-6">
               <div className="relative flex-grow">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input placeholder="Search your car" className="pl-12 rounded-full h-12 bg-muted border-none focus-visible:ring-primary" />
+                <Input placeholder="Que voulez-vous faire aujourd'hui ?" className="pl-12 rounded-full h-12 bg-muted border-none focus-visible:ring-primary" />
               </div>
               <Button size="icon" className="rounded-full h-12 w-12 bg-gray-800 text-white hover:bg-gray-700">
                 <SlidersHorizontal className="h-6 w-6" />
