@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-background",
-      "description": "A car driving on a road in Congo.",
-      "imageUrl": "https://images.unsplash.com/photo-1695071622344-75bb5863bc83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjYXIlMjBjb25nb3xlbnwwfHx8fDE3NjM2NTI4NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "car congo"
+      "description": "A yellow sports car at an angle, similar to the splash screen image.",
+      "imageUrl": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx5ZWxsb3clMjBzcG9ydHMlMjBjYXJ8ZW58MHx8fHwxNzYzNzU0MzU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "yellow car"
     },
     {
       "id": "service-maintenance",
