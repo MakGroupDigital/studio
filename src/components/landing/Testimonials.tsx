@@ -51,7 +51,7 @@ export default function Testimonials({ content }: TestimonialsProps) {
                       <p className="text-sm text-muted-foreground">{testimonial.location}</p>
                       <div className="flex justify-center my-4">
                         {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="h-5 w-5 fill-primary text-primary" />
+                          <Star key={i} className="h-5 w-5 fill-accent text-accent" />
                         ))}
                       </div>
                       <blockquote className="mt-2 text-foreground/80 italic">

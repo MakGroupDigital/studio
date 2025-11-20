@@ -41,6 +41,54 @@
       "description": "Avatar for a customer testimonial.",
       "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjM1ODUwMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
+    },
+    {
+      "id": "logo-cadillac",
+      "imageUrl": "https://images.unsplash.com/photo-1638279101286-a973f88f4f54?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxDYWRpbGxhYyUyMGxvZ298ZW58MHx8fHwxNzYzNjUzODkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Cadillac logo",
+      "imageHint": "Cadillac logo"
+    },
+    {
+      "id": "logo-tesla",
+      "imageUrl": "https://images.unsplash.com/photo-1700934509528-d7e0ddf28b6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxUZXNsYSUyMGxvZ298ZW58MHx8fHwxNzYzNjUzODg5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Tesla logo",
+      "imageHint": "Tesla logo"
+    },
+    {
+      "id": "logo-bmw",
+      "imageUrl": "https://images.unsplash.com/photo-1720365011092-32879c966170?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Qk1XJTIwbG9nb3xlbnwwfHx8fDE3NjM2NTM4ODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "BMW logo",
+      "imageHint": "BMW logo"
+    },
+    {
+      "id": "logo-mazda",
+      "imageUrl": "https://images.unsplash.com/photo-1687048990007-4ab2529a0777?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8TWF6ZGElMjBsb2dvfGVufDB8fHx8MTc2MzY1Mzg5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Mazda logo",
+      "imageHint": "Mazda logo"
+    },
+    {
+      "id": "car-tesla-model-3",
+      "imageUrl": "https://images.unsplash.com/photo-1585011664466-b7bbe92f34ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxUZXNsYSUyME1vZGVsJTIwM3xlbnwwfHx8fDE3NjM2NTM4OTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Tesla Model 3",
+      "imageHint": "Tesla Model 3"
+    },
+    {
+      "id": "car-tesla-model-x",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1556569950-a8c536b24443?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8VGVzbGElMjBNb2RlbCUyMFh8ZW58MHx8fHwxNzYzNjUzODkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Tesla Model X",
+      "imageHint": "Tesla Model X"
+    },
+    {
+      "id": "car-bmw-series-3",
+      "imageUrl": "https://images.unsplash.com/photo-1616455579100-2ceaa4eb2d37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxCTVclMjBjYXJ8ZW58MHx8fHwxNzYzNjUzODkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "BMW Series 3",
+      "imageHint": "BMW car"
+    },
+    {
+      "id": "car-cadillac-escalade",
+      "imageUrl": "https://images.unsplash.com/photo-1684208551873-64416367be50?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxDYWRpbGxhYyUyMEVzY2FsYWRlfGVufDB8fHx8MTc2MzY1Mzg5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Cadillac Escalade",
+      "imageHint": "Cadillac Escalade"
     }
   ]
 }

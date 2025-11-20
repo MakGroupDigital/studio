@@ -8,19 +8,19 @@
   }
   
   :root {
-    --background: 210 40% 98%; /* Gris Clair - #F8F9FA approximation */
-    --foreground: 210 50% 21%; /* Bleu Profondish text */
-    --card: 210 40% 100%;
-    --card-foreground: 210 50% 21%;
-    --popover: 210 40% 100%;
-    --popover-foreground: 210 50% 21%;
-    --primary: 210 100% 20%; /* Bleu Profond - #003366 */
+    --background: 228 8% 98%; /* Gris Clair */
+    --foreground: 220 9% 25%; /* Gris Moyen */
+    --card: 228 8% 100%;
+    --card-foreground: 220 9% 25%;
+    --popover: 228 8% 100%;
+    --popover-foreground: 220 9% 25%;
+    --primary: 210 100% 20%; /* Bleu Profond */
     --primary-foreground: 0 0% 98%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 210 50% 21%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 210 40% 45.1%;
-    --accent: 198 100% 49%; /* Cyan Vif - #00B1F8 */
+    --muted: 228 8% 95%; /* Gris Clair adjusted */
+    --muted-foreground: 220 9% 45%;
+    --accent: 198 100% 49%; /* Cyan Vif */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
@@ -32,7 +32,7 @@
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
+    --radius: 0.75rem;
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -43,24 +43,24 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
   .dark {
-    --background: 210 50% 21%; /* Bleu Profond */
+    --background: 220 9% 10%; /* Dark background */
     --foreground: 0 0% 98%;
-    --card: 210 50% 21%;
+    --card: 220 9% 13%;
     --card-foreground: 0 0% 98%;
-    --popover: 210 50% 21%;
+    --popover: 220 9% 13%;
     --popover-foreground: 0 0% 98%;
     --primary: 198 100% 49%; /* Cyan Vif */
     --primary-foreground: 210 50% 11%;
     --secondary: 210 50% 25%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 210 50% 25%;
+    --muted: 220 9% 18%;
     --muted-foreground: 210 40% 65.1%;
     --accent: 198 100% 49%;
     --accent-foreground: 210 50% 11%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 210 50% 30%;
-    --input: 210 50% 30%;
+    --input: 220 9% 18%;
     --ring: 198 100% 49%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;

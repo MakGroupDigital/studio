@@ -30,7 +30,7 @@ export default function Hero({ content }: HeroProps) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent" />
       <div className="relative z-10 flex h-full items-end justify-center text-center text-white">
         <div className="container pb-16 md:pb-24 max-w-4xl">
-          <p className="mb-2 font-semibold text-primary">{content.super}</p>
+          <p className="mb-2 font-semibold text-accent">{content.super}</p>
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl font-headline">
             {content.title}
           </h1>
@@ -38,7 +38,7 @@ export default function Hero({ content }: HeroProps) {
             {content.subtitle}
           </p>
           <div className="mt-10">
-            <Button asChild size="lg">
+            <Button asChild size="lg" style={{ backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))' }}>
               <Link href="#services">{content.cta}</Link>
             </Button>
           </div>

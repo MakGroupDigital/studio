@@ -58,7 +58,7 @@ export default function MapSection({ content }: MapSectionProps) {
             >
               {locations.map(location => (
                 <AdvancedMarker key={location.id} position={location.position} title={location.name}>
-                   <MapPin className="h-10 w-10 text-primary drop-shadow-md" />
+                   <MapPin className="h-10 w-10 text-accent drop-shadow-md" />
                 </AdvancedMarker>
               ))}
             </Map>
