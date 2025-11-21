@@ -43,7 +43,6 @@
         "firstName",
         "lastName",
         "email",
-        "phoneNumber",
         "registrationDate"
       ]
     }
@@ -51,7 +50,8 @@
   "auth": {
     "providers": [
       "password",
-      "anonymous"
+      "anonymous",
+      "phone"
     ]
   },
   "firestore": {

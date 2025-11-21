@@ -15,7 +15,7 @@ export default function WelcomePage() {
   const pageContent = content.fr.hero;
 
   const handleGoClick = () => {
-    router.push('/home');
+    router.push('/login');
   };
 
   return (
