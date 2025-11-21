@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -41,7 +42,7 @@ export default function WelcomePage() {
             data-ai-hint={splashImage.imageHint}
             />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
       </div>
 
       <div className="relative z-10 flex flex-1 flex-col justify-between p-8 -mt-16">
@@ -49,7 +50,7 @@ export default function WelcomePage() {
           <h1 className="text-4xl font-bold text-white font-headline">
             Zua-Car
           </h1>
-          <p className="mt-4 max-w-sm text-gray-300">
+          <p className="mt-4 max-w-sm text-gray-200">
             Votre plateforme automobile tout-en-un en RDC pour la location, l'achat, l'assurance et l'entretien.
           </p>
         </div>
