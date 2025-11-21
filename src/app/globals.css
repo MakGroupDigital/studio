@@ -76,6 +76,20 @@
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
+
+  :root.dark {
+     --primary: 210 100% 20%;
+     --primary-foreground: 0 0% 98%;
+     --accent: 198 100% 49%;
+     --background: 220 9% 10%;
+  }
+
+  :root {
+      --primary: 210 100% 20%;
+      --primary-foreground: 0 0% 98%;
+      --accent: 198 100% 49%;
+      --background: 228 8% 98%;
+  }
 }
 
 @layer base {
