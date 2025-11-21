@@ -21,11 +21,7 @@ export default function WelcomePage() {
     router.push('/home');
   };
   
-  const splashImage = PlaceHolderImages.find(p => p.id === 'hero-background') || {
-      imageUrl: "https://picsum.photos/seed/zua-car-splash/600/800",
-      description: "Yellow sports car",
-      imageHint: "yellow car"
-  };
+  const splashImage = PlaceHolderImages.find(p => p.id === 'hero-background');
 
 
   return (
@@ -35,14 +31,16 @@ export default function WelcomePage() {
       </div>
 
       <div className="relative h-3/5 w-full">
-        <Image
-          src={splashImage.imageUrl}
-          alt={splashImage.description}
-          fill
-          className="object-cover"
-          priority
-          data-ai-hint={splashImage.imageHint}
-        />
+        {splashImage && (
+            <Image
+            src={splashImage.imageUrl}
+            alt={splashImage.description}
+            fill
+            className="object-cover"
+            priority
+            data-ai-hint={splashImage.imageHint}
+            />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
       </div>
 
