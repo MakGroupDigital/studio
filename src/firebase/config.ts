@@ -1,3 +1,4 @@
+
 // Import the functions you need from the SDKs you need
 import { initializeApp, getApps } from "firebase/app";
 // TODO: Add SDKs for Firebase products that you want to use
@@ -8,7 +9,7 @@ export const firebaseConfig = {
   apiKey: "AIzaSyD1qayBveIM9rUPJADxha0tRctQ5mJfF0U",
   authDomain: "zua-car.firebaseapp.com",
   projectId: "zua-car",
-  storageBucket: "zua-car.firebasestorage.app",
+  storageBucket: "zua-car.appspot.com",
   messagingSenderId: "33080094825",
   appId: "1:33080094825:web:9fc623968b1355ab16f2f8"
 };
