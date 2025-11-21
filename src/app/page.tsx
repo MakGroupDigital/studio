@@ -11,7 +11,7 @@ import { content } from '@/lib/content';
 
 export default function WelcomePage() {
   const router = useRouter();
-  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
+  const logoImage = PlaceHolderImages.find(p => p.id === 'app-logo');
   const pageContent = content.fr.hero;
 
   const handleGoClick = () => {
@@ -33,15 +33,15 @@ export default function WelcomePage() {
 
       {/* Image container */}
       <div className="relative flex-1 flex items-center justify-center -mt-16">
-          {heroImage && (
-            <div className="relative w-full h-full max-h-[40vh]">
+          {logoImage && (
+            <div className="relative w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-lg">
                  <Image
-                    src={heroImage.imageUrl}
-                    alt={heroImage.description}
+                    src={logoImage.imageUrl}
+                    alt={logoImage.description}
                     fill
-                    className="object-contain"
+                    className="object-cover"
                     priority
-                    data-ai-hint={heroImage.imageHint}
+                    data-ai-hint={logoImage.imageHint}
                 />
             </div>
           )}
