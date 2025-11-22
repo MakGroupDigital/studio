@@ -1,8 +1,8 @@
 export const firebaseConfig = {
-  "projectId": "studio-4912008781-d7eed",
-  "appId": "1:220574917490:web:e105b0158562e6ba8c73eb",
-  "apiKey": "AIzaSyDNGLzPb2UoOJqegUji_cJtDJG5JUBvw-Q",
-  "authDomain": "studio-4912008781-d7eed.firebaseapp.com",
-  "measurementId": "",
-  "messagingSenderId": "220574917490"
+  apiKey: "AIzaSyD1qayBveIM9rUPJADxha0tRctQ5mJfF0U",
+  authDomain: "zua-car.firebaseapp.com",
+  projectId: "zua-car",
+  storageBucket: "zua-car.appspot.com",
+  messagingSenderId: "33080094825",
+  appId: "1:33080094825:web:9fc623968b1355ab16f2f8"
 };
