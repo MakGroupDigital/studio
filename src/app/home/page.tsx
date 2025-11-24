@@ -16,12 +16,12 @@ import { cn } from '@/lib/utils';
 
 
 const services = [
-  { name: 'Achat', icon: ShoppingCart, color: 'bg-blue-100 dark:bg-blue-900/50', textColor: 'text-blue-600 dark:text-blue-300' },
-  { name: 'Vente', icon: Tag, color: 'bg-green-100 dark:bg-green-900/50', textColor: 'text-green-600 dark:text-green-300' },
-  { name: 'Pièces', icon: Wrench, color: 'bg-yellow-100 dark:bg-yellow-900/50', textColor: 'text-yellow-600 dark:text-yellow-300' },
-  { name: 'Location', icon: KeyRound, color: 'bg-purple-100 dark:bg-purple-900/50', textColor: 'text-purple-600 dark:text-purple-300' },
-  { name: 'Assurance', icon: ShieldCheck, color: 'bg-red-100 dark:bg-red-900/50', textColor: 'text-red-600 dark:text-red-300' },
-  { name: 'Auto-école', icon: School, color: 'bg-indigo-100 dark:bg-indigo-900/50', textColor: 'text-indigo-600 dark:text-indigo-300' },
+  { name: 'Achat', icon: ShoppingCart, href: '/vehicles', color: 'bg-blue-100 dark:bg-blue-900/50', textColor: 'text-blue-600 dark:text-blue-300' },
+  { name: 'Vente', icon: Tag, href: '/dashboard/vente', color: 'bg-green-100 dark:bg-green-900/50', textColor: 'text-green-600 dark:text-green-300' },
+  { name: 'Pièces', icon: Wrench, href: '/parts', color: 'bg-yellow-100 dark:bg-yellow-900/50', textColor: 'text-yellow-600 dark:text-yellow-300' },
+  { name: 'Location', icon: KeyRound, href: '/vehicleRentalListings', color: 'bg-purple-100 dark:bg-purple-900/50', textColor: 'text-purple-600 dark:text-purple-300' },
+  { name: 'Assurance', icon: ShieldCheck, href: '/insuranceProviders', color: 'bg-red-100 dark:bg-red-900/50', textColor: 'text-red-600 dark:text-red-300' },
+  { name: 'Auto-école', icon: School, href: '/drivingSchools', color: 'bg-indigo-100 dark:bg-indigo-900/50', textColor: 'text-indigo-600 dark:text-indigo-300' },
 ];
 
 const popularCars = [
@@ -83,7 +83,7 @@ export default function HomePage() {
     );
   }
 
-  const userDisplayName = userProfile ? `${userProfile.firstName}` : 'Utilisateur';
+  const userDisplayName = userProfile?.firstName ? `${userProfile.firstName}` : 'Utilisateur';
   const userInitials = getInitials(userProfile?.firstName, userProfile?.lastName);
 
   return (
@@ -139,12 +139,12 @@ export default function HomePage() {
               {services.map((service) => {
                 const Icon = service.icon;
                 return (
-                  <div key={service.name} className="flex flex-col items-center gap-2">
+                  <Link href={service.href} key={service.name} className="flex flex-col items-center gap-2">
                     <div className={`flex items-center justify-center w-20 h-20 rounded-2xl ${service.color}`}>
                        <Icon className={`h-9 w-9 ${service.textColor}`} />
                     </div>
                     <span className="text-xs font-medium pt-1">{service.name}</span>
-                  </div>
+                  </Link>
                 );
               })}
             </div>
