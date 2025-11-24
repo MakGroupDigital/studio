@@ -1,12 +1,12 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { ArrowLeft, Send, Search } from 'lucide-react';
+import { ArrowLeft, Send, Search, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -23,10 +23,14 @@ const initialMessages = {
     1: [
         { id: 'm1', text: 'Bonjour, le véhicule est-il toujours disponible ?', sender: 'me', time: '10:40' },
         { id: 'm2', text: 'Oui, toujours disponible !', sender: 'Jean-Pierre K.', time: '10:42' },
+        { id: 'm3', text: 'Parfait, je suis intéressé. Pouvons-nous nous voir demain ?', sender: 'me', time: '10:45'},
+        { id: 'm4', text: 'Bien sûr, 14h ça vous va ?', sender: 'Jean-Pierre K.', time: '10:46'},
+        { id: 'm5', text: 'Excellent, à demain !', sender: 'me', time: '10:47'},
+
     ],
     2: [
-        { id: 'm3', text: 'Bonjour, où en est ma commande de plaquettes de frein ?', sender: 'me', time: 'Hier' },
-        { id: 'm4', text: 'Votre commande a été expédiée.', sender: 'Zua-Pièces Pro', time: 'Hier' },
+        { id: 'm6', text: 'Bonjour, où en est ma commande de plaquettes de frein ?', sender: 'me', time: 'Hier' },
+        { id: 'm7', text: 'Votre commande a été expédiée.', sender: 'Zua-Pièces Pro', time: 'Hier' },
     ],
     3: [],
     4: []
@@ -38,7 +42,7 @@ export default function MessagesPage() {
     const [conversations, setConversations] = useState(initialConversations);
     const [messages, setMessages] = useState<{[key: number]: any[]}>(initialMessages);
     const [newMessage, setNewMessage] = useState('');
-
+    const scrollAreaRef = useRef<HTMLDivElement>(null);
 
     const selectedConversation = conversations.find(c => c.id === selectedConversationId);
     const currentMessages = selectedConversationId ? messages[selectedConversationId] || [] : [];
@@ -66,14 +70,24 @@ export default function MessagesPage() {
         setNewMessage('');
     };
 
+    useEffect(() => {
+        if (scrollAreaRef.current) {
+            const scrollContainer = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
+            if (scrollContainer) {
+                scrollContainer.scrollTop = scrollContainer.scrollHeight;
+            }
+        }
+    }, [currentMessages]);
+
+
   return (
-    <div className="min-h-screen bg-muted flex flex-col">
-      <header className="bg-background p-4 flex items-center justify-between gap-4 shadow-sm sticky top-0 z-10">
+    <div className="h-full flex flex-col">
+      <header className="bg-background p-4 flex items-center justify-between gap-4 shadow-sm shrink-0">
         <div className="flex items-center gap-2">
             <button onClick={() => setSelectedConversationId(null)} className={cn("md:hidden", !selectedConversationId && "hidden")}>
                  <ArrowLeft className="h-6 w-6" />
             </button>
-            <Link href="/home" passHref className={cn(selectedConversationId && "hidden md:block")}>
+            <Link href="/home" passHref className={cn("hidden", selectedConversationId && "md:hidden")}>
                 <Button variant="ghost" size="icon">
                     <ArrowLeft className="h-6 w-6" />
                 </Button>
@@ -84,7 +98,7 @@ export default function MessagesPage() {
                     <AvatarImage src={getAvatar(selectedConversation.avatarId)?.imageUrl} />
                     <AvatarFallback>{selectedConversation.name.charAt(0)}</AvatarFallback>
                 </Avatar>
-                <h1 className="text-xl font-bold">{selectedConversation.name}</h1>
+                <h1 className="text-xl font-bold truncate">{selectedConversation.name}</h1>
                 </>
             ) : (
                 <h1 className="text-xl font-bold">Messages</h1>
@@ -94,8 +108,8 @@ export default function MessagesPage() {
 
       <main className="flex-1 flex flex-col md:flex-row overflow-hidden">
         {/* Conversations List */}
-        <aside className={cn("w-full md:w-1/3 lg:w-1/4 bg-card border-r p-2 flex-col", selectedConversationId && "hidden md:flex")}>
-            <div className="relative mb-2">
+        <aside className={cn("w-full md:w-1/3 lg:w-1/4 bg-card border-r p-2 flex flex-col", selectedConversationId && "hidden md:flex")}>
+            <div className="relative mb-2 shrink-0">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input placeholder="Rechercher..." className="pl-10 h-11 rounded-full bg-muted border-none" />
             </div>
@@ -128,7 +142,7 @@ export default function MessagesPage() {
          <section className={cn("flex-1 flex-col bg-background", selectedConversationId ? "flex" : "hidden md:flex")}>
             {selectedConversation ? (
                 <>
-                <ScrollArea className="flex-1 p-4">
+                <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
                     <div className="space-y-4">
                         {currentMessages.map((msg: any) => (
                             <div key={msg.id} className={cn("flex items-end gap-2", msg.sender === 'me' ? 'justify-end' : '')}>
@@ -142,19 +156,21 @@ export default function MessagesPage() {
                     </div>
                 </ScrollArea>
 
-                <form onSubmit={handleSendMessage} className="p-4 bg-card border-t">
-                    <div className="relative">
-                        <Input 
-                            placeholder="Écrire un message..." 
-                            className="pr-12 h-12 rounded-full" 
-                            value={newMessage}
-                            onChange={(e) => setNewMessage(e.target.value)}
-                        />
-                        <Button type="submit" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full">
-                            <Send className="h-5 w-5" />
-                        </Button>
-                    </div>
-                </form>
+                <div className="p-4 bg-card border-t shrink-0">
+                    <form onSubmit={handleSendMessage}>
+                        <div className="relative">
+                            <Input 
+                                placeholder="Écrire un message..." 
+                                className="pr-12 h-12 rounded-full" 
+                                value={newMessage}
+                                onChange={(e) => setNewMessage(e.target.value)}
+                            />
+                            <Button type="submit" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full">
+                                <Send className="h-5 w-5" />
+                            </Button>
+                        </div>
+                    </form>
+                </div>
                 </>
             ) : (
                 <div className="flex-1 flex items-center justify-center text-center text-muted-foreground">

@@ -1,4 +1,5 @@
 import { BottomNav } from '@/components/shared/BottomNav';
+import { cn } from '@/lib/utils';
 
 export default function AppLayout({
   children,
@@ -6,8 +7,8 @@ export default function AppLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col min-h-screen">
-      <main className="flex-1 pb-20">{children}</main>
+    <div className="h-screen flex flex-col">
+      <main className="flex-1 pb-[76px] overflow-y-auto">{children}</main>
       <BottomNav />
     </div>
   );
