@@ -7,18 +7,73 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
 import { Loader2 } from 'lucide-react';
+import { useUser } from '@/firebase';
+import { useToast } from '@/hooks/use-toast';
+import { doc, getDoc } from 'firebase/firestore';
+import { useFirestore } from '@/firebase';
 
 export default function SplashScreen() {
   const router = useRouter();
+  const { user, isUserLoading, userError } = useUser();
+  const firestore = useFirestore();
+  const { toast } = useToast();
   const logoImage = PlaceHolderImages.find(p => p.id === 'app-logo');
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      router.replace('/login');
-    }, 3000); // Redirect after 3 seconds
+    // Wait until Firebase has determined the auth state
+    if (isUserLoading) {
+      return;
+    }
 
-    return () => clearTimeout(timer); // Cleanup timer on component unmount
-  }, [router]);
+    if (userError) {
+      toast({
+        variant: 'destructive',
+        title: 'Erreur d\'authentification',
+        description: userError.message,
+      });
+      // Even on error, proceed to login to allow a retry
+      router.replace('/login');
+      return;
+    }
+
+    const checkUserProfile = async () => {
+      if (user) {
+        // User is logged in, check if profile is complete
+        try {
+          const userDocRef = doc(firestore, 'users', user.uid);
+          const userDoc = await getDoc(userDocRef);
+
+          if (userDoc.exists() && userDoc.data()?.firstName) {
+            // Profile is complete, go to home
+            router.replace('/home');
+          } else {
+            // Profile is incomplete, go to complete-profile
+            router.replace('/complete-profile');
+          }
+        } catch (error) {
+          console.error("Error checking user profile:", error);
+          toast({
+            variant: "destructive",
+            title: "Erreur de profil",
+            description: "Impossible de vérifier le profil utilisateur."
+          });
+          // Fallback to home, maybe they can still use the app
+          router.replace('/home');
+        }
+      } else {
+        // User is not logged in, go to login
+        router.replace('/login');
+      }
+    };
+
+    // Give a little time for the splash screen to be visible
+    const timer = setTimeout(() => {
+      checkUserProfile();
+    }, 1500); 
+
+    return () => clearTimeout(timer);
+
+  }, [user, isUserLoading, userError, router, firestore, toast]);
 
   return (
     <div className={cn(
