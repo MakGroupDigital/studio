@@ -63,7 +63,7 @@ export default function SignupPage() {
 
       toast({
         title: "Inscription réussie !",
-        description: "Votre compte a été créé.",
+        description: "Votre compte a été créé. Bienvenue !",
       });
       router.push('/home');
     } catch (error: any) {

@@ -7,8 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { useAuth } from '@/firebase';
+import { useAuth, useFirestore } from '@/firebase';
 import { RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult } from 'firebase/auth';
+import { doc, getDoc } from 'firebase/firestore';
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -34,6 +35,7 @@ export default function PhoneLoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const auth = useAuth();
+  const firestore = useFirestore();
   const [isLoading, setIsLoading] = useState(false);
   const [showOtpForm, setShowOtpForm] = useState(false);
 
@@ -48,13 +50,13 @@ export default function PhoneLoginPage() {
   });
   
   useEffect(() => {
-    if (auth && !window.recaptchaVerifier) {
-      window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
-        'size': 'invisible',
-        'callback': (response: any) => {
-          // reCAPTCHA solved, allow signInWithPhoneNumber.
-        },
-      });
+    if (auth && !window.recaptchaVerifier?.auth) {
+        window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+            'size': 'invisible',
+            'callback': (response: any) => {
+            // reCAPTCHA solved, allow signInWithPhoneNumber.
+            },
+        });
     }
   }, [auth]);
 
@@ -91,12 +93,28 @@ export default function PhoneLoginPage() {
       if (!confirmationResult) {
         throw new Error("Confirmation result not available.");
       }
-      await confirmationResult.confirm(values.otp);
-      toast({
-        title: "Connexion réussie",
-        description: "Bienvenue sur Zua-Car !",
-      });
-      router.push('/home');
+      const userCredential = await confirmationResult.confirm(values.otp);
+      const user = userCredential.user;
+
+      // Check if user profile exists
+      const userDocRef = doc(firestore, 'users', user.uid);
+      const userDoc = await getDoc(userDocRef);
+
+      if (userDoc.exists() && userDoc.data().firstName) {
+        // User profile is complete, go to home
+        toast({
+          title: "Connexion réussie",
+          description: "Bienvenue sur Zua-Car !",
+        });
+        router.push('/home');
+      } else {
+        // New user or incomplete profile, go to complete profile page
+        toast({
+          title: "Connexion réussie",
+          description: "Veuillez compléter votre profil.",
+        });
+        router.push('/complete-profile');
+      }
     } catch (error: any) {
       console.error("OTP Error:", error);
       toast({
