@@ -1,8 +1,7 @@
 
-
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useRef, ChangeEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useUser, useFirestore, useDoc, useAuth, useMemoFirebase } from '@/firebase';
@@ -12,7 +11,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { ChevronRight, User, Settings, HelpCircle, LogOut, ArrowLeft, Shield, FileText, Loader2 } from 'lucide-react';
+import { ChevronRight, User, Settings, HelpCircle, LogOut, ArrowLeft, Shield, FileText, Loader2, Camera } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
@@ -31,9 +30,11 @@ export default function ProfilePage() {
   const firestore = useFirestore();
   const auth = useAuth();
   const { toast } = useToast();
-  const userAvatar = PlaceHolderImages.find(p => p.id === 'avatar-1');
+  const initialUserAvatar = PlaceHolderImages.find(p => p.id === 'avatar-1');
   const logoImage = PlaceHolderImages.find(p => p.id === 'app-logo');
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [profilePic, setProfilePic] = useState<string | null>(initialUserAvatar?.imageUrl || null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const userDocRef = useMemoFirebase(() => {
     if (!user) return null;
@@ -58,6 +59,21 @@ export default function ProfilePage() {
         description: error.message || 'Impossible de se déconnecter.',
       });
       setIsLoggingOut(false);
+    }
+  };
+
+  const handleProfilePicChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.onload = (loadEvent) => {
+        setProfilePic(loadEvent.target?.result as string);
+        toast({
+          title: "Photo de profil mise à jour !",
+          description: "Votre nouvelle photo est maintenant affichée.",
+        })
+      };
+      reader.readAsDataURL(file);
     }
   };
 
@@ -102,10 +118,25 @@ export default function ProfilePage() {
       <main className="p-4 space-y-6">
         <Card className="overflow-hidden shadow-lg">
           <CardContent className="p-6 flex flex-col items-center text-center">
-            <Avatar className="h-24 w-24 mb-4 border-4 border-primary/50">
-              {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" data-ai-hint={userAvatar.imageHint} />}
-              <AvatarFallback className="text-3xl">{userInitials}</AvatarFallback>
-            </Avatar>
+            <div className="relative group">
+              <Avatar className="h-24 w-24 mb-4 border-4 border-primary/50">
+                {profilePic && <AvatarImage src={profilePic} alt="User Avatar" />}
+                <AvatarFallback className="text-3xl">{userInitials}</AvatarFallback>
+              </Avatar>
+              <button 
+                onClick={() => fileInputRef.current?.click()}
+                className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                  <Camera className="h-8 w-8 text-white"/>
+              </button>
+              <input 
+                type="file" 
+                ref={fileInputRef} 
+                onChange={handleProfilePicChange} 
+                className="hidden"
+                accept="image/*"
+              />
+            </div>
             <h2 className="text-2xl font-bold">{displayName}</h2>
             <div className="text-muted-foreground mt-2 space-y-1">
               {displayEmail && <p>{displayEmail}</p>}
