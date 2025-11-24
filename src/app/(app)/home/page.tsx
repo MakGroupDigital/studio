@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -212,28 +213,6 @@ export default function HomePage() {
           </div>
         </div>
       </main>
-
-       {/* Bottom Navigation */}
-      <footer className="sticky bottom-0 bg-primary p-3">
-        <div className="flex items-center justify-around">
-            <Button variant="ghost" className="flex flex-col items-center h-auto p-2 text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground">
-                <Home className="h-6 w-6"/>
-                <span className="text-xs mt-1 font-semibold">Accueil</span>
-            </Button>
-             <Button variant="ghost" className="flex flex-col items-center h-auto p-2 text-primary-foreground/70 hover:bg-primary/80 hover:text-primary-foreground">
-                <HeartPulse className="h-6 w-6"/>
-                <span className="text-xs mt-1">Favoris</span>
-            </Button>
-             <Button variant="ghost" className="flex flex-col items-center h-auto p-2 text-primary-foreground/70 hover:bg-primary/80 hover:text-primary-foreground">
-                <MessageCircle className="h-6 w-6"/>
-                <span className="text-xs mt-1">Messages</span>
-            </Button>
-             <Button variant="ghost" className="flex flex-col items-center h-auto p-2 text-primary-foreground/70 hover:bg-primary/80 hover:text-primary-foreground">
-                <Settings className="h-6 w-6"/>
-                <span className="text-xs mt-1">Réglages</span>
-            </Button>
-        </div>
-      </footer>
     </div>
   );
 }
