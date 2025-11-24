@@ -1,4 +1,3 @@
-
 /**
  * This ruleset enforces a strict user-ownership model for the Zua-Car application.
  * The core philosophy is that users have complete control over their own data,
