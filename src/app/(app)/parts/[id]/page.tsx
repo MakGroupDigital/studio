@@ -8,13 +8,20 @@ import { ArrowLeft, Share2, MessageSquare, BadgeCheck, Star, ShoppingCart } from
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useParams, useRouter } from 'next/navigation';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const partsData = [
-  { id: 'part-oil-filter', name: 'Filtre à huile', compatibility: 'Toyota, BMW', price: '15.99', rating: 4.5, imageId: 'part-oil-filter', category: 'Filtres', description: 'Filtre à huile de haute qualité pour une performance optimale du moteur. Compatible avec une large gamme de véhicules Toyota et BMW.' },
-  { id: 'part-brake-pads', name: 'Plaquettes de frein', compatibility: 'Tous modèles', price: '45.50', rating: 4.8, imageId: 'part-brake-pads', category: 'Freinage', description: 'Jeu de plaquettes de frein avant pour une sécurité maximale. Matériau en céramique pour une durabilité accrue et moins de poussière.' },
-  { id: 'part-shock-absorber', name: 'Amortisseur avant', compatibility: 'SUV, 4x4', price: '120.00', rating: 4.7, imageId: 'part-shock-absorber', category: 'Suspension', description: 'Amortisseur robuste conçu pour les véhicules SUV et 4x4. Offre un confort de conduite supérieur et une meilleure tenue de route.' },
-  { id: 'part-led-bulb', name: 'Ampoule de phare LED', compatibility: 'H4, H7', price: '25.00', rating: 4.9, imageId: 'part-led-bulb', category: 'Éclairage', description: 'Ampoule de phare LED ultra-brillante pour une visibilité nocturne améliorée. Facile à installer et économe en énergie.' },
-  { id: 'part-spark-plug', name: 'Bougie d\'allumage', compatibility: 'Moteurs essence', price: '8.50', rating: 4.6, imageId: 'part-oil-filter', category: 'Moteur', description: 'Bougie d\'allumage Iridium pour une combustion efficace et une meilleure performance du moteur. Longue durée de vie.' },
+  { id: 'part-oil-filter', name: 'Filtre à huile', compatibility: 'Toyota, BMW', price: '15.99', rating: 4.5, imageIds: ['part-oil-filter', 'part-brake-pads', 'part-shock-absorber'], category: 'Filtres', description: 'Filtre à huile de haute qualité pour une performance optimale du moteur. Compatible avec une large gamme de véhicules Toyota et BMW.' },
+  { id: 'part-brake-pads', name: 'Plaquettes de frein', compatibility: 'Tous modèles', price: '45.50', rating: 4.8, imageIds: ['part-brake-pads', 'part-oil-filter', 'part-shock-absorber'], category: 'Freinage', description: 'Jeu de plaquettes de frein avant pour une sécurité maximale. Matériau en céramique pour une durabilité accrue et moins de poussière.' },
+  { id: 'part-shock-absorber', name: 'Amortisseur avant', compatibility: 'SUV, 4x4', price: '120.00', rating: 4.7, imageIds: ['part-shock-absorber', 'part-led-bulb', 'part-oil-filter'], category: 'Suspension', description: 'Amortisseur robuste conçu pour les véhicules SUV et 4x4. Offre un confort de conduite supérieur et une meilleure tenue de route.' },
+  { id: 'part-led-bulb', name: 'Ampoule de phare LED', compatibility: 'H4, H7', price: '25.00', rating: 4.9, imageIds: ['part-led-bulb', 'part-brake-pads', 'part-shock-absorber'], category: 'Éclairage', description: 'Ampoule de phare LED ultra-brillante pour une visibilité nocturne améliorée. Facile à installer et économe en énergie.' },
+  { id: 'part-spark-plug', name: 'Bougie d\'allumage', compatibility: 'Moteurs essence', price: '8.50', rating: 4.6, imageIds: ['part-oil-filter', 'part-brake-pads', 'part-led-bulb'], category: 'Moteur', description: 'Bougie d\'allumage Iridium pour une combustion efficace et une meilleure performance du moteur. Longue durée de vie.' },
 ];
 
 const seller = {
@@ -39,7 +46,7 @@ export default function PartDetailsPage() {
         )
     }
 
-    const partImage = PlaceHolderImages.find(p => p.id === part.imageId);
+    const partImages = part.imageIds.map(id => PlaceHolderImages.find(p => p.id === id)).filter(Boolean);
 
   return (
     <div className="min-h-screen bg-muted">
@@ -53,23 +60,35 @@ export default function PartDetailsPage() {
             </Button>
         </header>
 
-      <main className="pb-28 p-4">
-        <Card className="shadow-lg overflow-hidden">
-           {partImage && (
-             <div className="relative w-full h-[35vh] bg-card">
-               <Image
-                src={partImage.imageUrl}
-                alt={part.name}
-                fill
-                className="object-contain p-4"
-                data-ai-hint={partImage.imageHint}
-                priority
-              />
-            </div>
-           )}
-        </Card>
+      <main className="pb-28">
+         <Carousel className="w-full bg-card">
+          <CarouselContent>
+            {partImages.map((img, index) => (
+              img && (
+                <CarouselItem key={index}>
+                  <div className="relative w-full h-[35vh]">
+                     <Image
+                      src={img.imageUrl}
+                      alt={`${part.name} - Image ${index + 1}`}
+                      fill
+                      className="object-contain p-4"
+                      data-ai-hint={img.imageHint}
+                      priority={index === 0}
+                    />
+                  </div>
+                </CarouselItem>
+              )
+            ))}
+          </CarouselContent>
+            {partImages.length > 1 && (
+                <>
+                    <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2 z-10" />
+                    <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2 z-10" />
+                </>
+            )}
+        </Carousel>
 
-        <div className="py-4 space-y-4">
+        <div className="p-4 space-y-4">
             <Card className="shadow-lg">
                 <CardHeader>
                     <CardTitle className="text-2xl font-bold">{part.name}</CardTitle>
