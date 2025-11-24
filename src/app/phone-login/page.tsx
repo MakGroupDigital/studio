@@ -100,7 +100,7 @@ export default function PhoneLoginPage() {
       const userDocRef = doc(firestore, 'users', user.uid);
       const userDoc = await getDoc(userDocRef);
 
-      if (userDoc.exists() && userDoc.data().firstName) {
+      if (userDoc.exists() && userDoc.data()?.firstName) {
         // User profile is complete, go to home
         toast({
           title: "Connexion réussie",
