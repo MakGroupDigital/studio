@@ -54,7 +54,7 @@ service cloud.firestore {
      * @param userId The user ID from the document path.
      */
     function isExistingOwner(userId) {
-      return isOwner(userId) && resource != null;
+      return isOwner(userId) && exists(path(request.path));
     }
 
     /**
@@ -100,6 +100,9 @@ service cloud.firestore {
       allow update: if isExistingOwner(userId) && hasImmutableId();
       // `delete` requires the owner to be acting on an existing document.
       allow delete: if isExistingOwner(userId);
+      
+      // Allow write (create or update) for owner
+      allow write: if isOwner(userId);
     }
   }
 }
