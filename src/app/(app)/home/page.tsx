@@ -23,6 +23,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import { useToast } from '@/hooks/use-toast';
 
 
 const services = [
@@ -48,6 +49,8 @@ export default function HomePage() {
   const firestore = useFirestore();
   const logoImage = PlaceHolderImages.find(p => p.id === 'app-logo');
   const [searchTerm, setSearchTerm] = useState('');
+  const [isNotificationDialogOpen, setIsNotificationDialogOpen] = useState(false);
+  const { toast } = useToast();
 
   const filteredCars = useMemo(() => {
     if (!searchTerm) {
@@ -106,19 +109,27 @@ export default function HomePage() {
   const userDisplayName = userProfile?.firstName ? `${userProfile.firstName}` : 'Utilisateur';
   const userInitials = getInitials(userProfile?.firstName, userProfile?.lastName);
 
+  const handleActivateNotifications = () => {
+    console.log("Activation des notifications...");
+    // Ici, vous ajouteriez la logique pour demander la permission de notification au navigateur
+    toast({
+      title: "Notifications activées !",
+      description: "Vous recevrez désormais des alertes importantes.",
+    });
+    setIsNotificationDialogOpen(false);
+  };
+
   return (
     <div className="bg-muted min-h-screen font-body text-foreground">
       {/* Top User Info Bar */}
       <header className="p-4 pb-0">
         <div className="flex items-center justify-between">
-           <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2">
+           <div className="flex items-center gap-2">
                  <MapPin className="h-5 w-5 text-muted-foreground" />
                  <span className="font-medium text-sm">Kinshasa, RDC</span>
-              </div>
            </div>
            <div className="flex items-center gap-3">
-            <Dialog>
+            <Dialog open={isNotificationDialogOpen} onOpenChange={setIsNotificationDialogOpen}>
               <DialogTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-full bg-card shadow">
                   <Bell className="h-5 w-5" />
@@ -132,8 +143,8 @@ export default function HomePage() {
                   </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
-                  <Button type="button" variant="secondary">Plus tard</Button>
-                  <Button type="submit">Activer</Button>
+                  <Button type="button" variant="secondary" onClick={() => setIsNotificationDialogOpen(false)}>Plus tard</Button>
+                  <Button type="button" onClick={handleActivateNotifications}>Activer</Button>
                 </DialogFooter>
               </DialogContent>
             </Dialog>
