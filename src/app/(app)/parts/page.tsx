@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -14,11 +13,11 @@ import { Input } from '@/components/ui/input';
 const categories = ['Moteur', 'Freinage', 'Suspension', 'Éclairage', 'Filtres'];
 
 const partsData = [
-  { id: '1', name: 'Filtre à huile', compatibility: 'Toyota, BMW', price: '15.99', rating: 4.5, imageId: 'part-oil-filter', category: 'Filtres' },
-  { id: '2', name: 'Plaquettes de frein', compatibility: 'Tous modèles', price: '45.50', rating: 4.8, imageId: 'part-brake-pads', category: 'Freinage' },
-  { id: '3', name: 'Amortisseur avant', compatibility: 'SUV, 4x4', price: '120.00', rating: 4.7, imageId: 'part-shock-absorber', category: 'Suspension' },
-  { id: '4', name: 'Ampoule de phare LED', compatibility: 'H4, H7', price: '25.00', rating: 4.9, imageId: 'part-led-bulb', category: 'Éclairage' },
-  { id: '5', name: 'Bougie d\'allumage', compatibility: 'Moteurs essence', price: '8.50', rating: 4.6, imageId: 'part-oil-filter', category: 'Moteur' },
+  { id: 'part-oil-filter', name: 'Filtre à huile', compatibility: 'Toyota, BMW', price: '15.99', rating: 4.5, imageId: 'part-oil-filter', category: 'Filtres' },
+  { id: 'part-brake-pads', name: 'Plaquettes de frein', compatibility: 'Tous modèles', price: '45.50', rating: 4.8, imageId: 'part-brake-pads', category: 'Freinage' },
+  { id: 'part-shock-absorber', name: 'Amortisseur avant', compatibility: 'SUV, 4x4', price: '120.00', rating: 4.7, imageId: 'part-shock-absorber', category: 'Suspension' },
+  { id: 'part-led-bulb', name: 'Ampoule de phare LED', compatibility: 'H4, H7', price: '25.00', rating: 4.9, imageId: 'part-led-bulb', category: 'Éclairage' },
+  { id: 'part-spark-plug', name: 'Bougie d\'allumage', compatibility: 'Moteurs essence', price: '8.50', rating: 4.6, imageId: 'part-oil-filter', category: 'Moteur' },
 ];
 
 export default function PartsPage() {
@@ -99,32 +98,35 @@ export default function PartsPage() {
           {parts.map((part) => {
             const partImage = PlaceHolderImages.find(p => p.id === part.imageId);
             return (
-              <Card key={part.id} className="rounded-2xl overflow-hidden group shadow-md border-none">
-                <CardContent className="p-3">
-                  <div className="relative bg-muted rounded-lg">
-                    {partImage && (
-                      <Image
-                        src={partImage.imageUrl}
-                        alt={part.name}
-                        width={200}
-                        height={150}
-                        className="rounded-lg w-full aspect-[4/3] object-contain p-2"
-                        data-ai-hint={partImage.imageHint}
-                      />
-                    )}
-                  </div>
-                  <div className="pt-3">
-                    <h3 className="font-bold text-sm truncate">{part.name}</h3>
-                    <p className="text-xs text-muted-foreground truncate">{part.compatibility}</p>
-                    <div className="flex items-center justify-between mt-2">
-                       <p className="font-bold text-md text-primary">${part.price}</p>
-                      <Button size="icon" className="h-8 w-8 rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground">
-                        <ShoppingCart className="h-4 w-4" />
-                      </Button>
+              <Link key={part.id} href={`/parts/${part.id}`} passHref>
+                <Card className="rounded-2xl overflow-hidden group shadow-md border-none h-full">
+                  <CardContent className="p-3 flex flex-col h-full">
+                    <div className="relative bg-muted rounded-lg aspect-[4/3]">
+                      {partImage && (
+                        <Image
+                          src={partImage.imageUrl}
+                          alt={part.name}
+                          fill
+                          className="object-contain p-2"
+                          data-ai-hint={partImage.imageHint}
+                        />
+                      )}
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
+                    <div className="pt-3 flex flex-col flex-grow">
+                      <h3 className="font-bold text-sm truncate">{part.name}</h3>
+                      <p className="text-xs text-muted-foreground truncate">{part.compatibility}</p>
+                      <div className="flex-grow" />
+                      <div className="flex items-center justify-between mt-2">
+                         <p className="font-bold text-md text-primary">${part.price}</p>
+                        <div className="flex items-center gap-1">
+                          <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                          <span className="font-bold text-sm">{part.rating}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
             );
           })}
         </div>
