@@ -14,6 +14,15 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { cn } from '@/lib/utils';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 
 
 const services = [
@@ -109,9 +118,25 @@ export default function HomePage() {
               </div>
            </div>
            <div className="flex items-center gap-3">
-             <Button variant="ghost" size="icon" className="rounded-full bg-card shadow">
-               <Bell className="h-5 w-5" />
-             </Button>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="ghost" size="icon" className="rounded-full bg-card shadow">
+                  <Bell className="h-5 w-5" />
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>Activer les notifications</DialogTitle>
+                  <DialogDescription>
+                    Recevez des alertes sur les nouveaux messages, les offres et les mises à jour importantes de votre compte.
+                  </DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                  <Button type="button" variant="secondary">Plus tard</Button>
+                  <Button type="submit">Activer</Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
             
               <Link href="/profile">
                 <Avatar className="h-10 w-10 border-2 border-primary/50">
@@ -171,7 +196,7 @@ export default function HomePage() {
         <div>
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-xl font-bold font-headline">Voitures Populaires</h2>
-            <Link href="#" className="text-sm font-medium text-primary hover:underline">
+            <Link href="/vehicles" className="text-sm font-medium text-primary hover:underline">
               Voir tout
             </Link>
           </div>
