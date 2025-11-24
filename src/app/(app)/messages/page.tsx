@@ -12,14 +12,14 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 
-const conversationsData = [
+const initialConversations = [
     { id: 1, name: 'Jean-Pierre K.', lastMessage: 'Oui, toujours disponible !', time: '10:42', unread: 2, avatarId: 'avatar-1', online: true },
     { id: 2, name: 'Zua-Pièces Pro', lastMessage: 'Votre commande a été expédiée.', time: 'Hier', unread: 0, avatarId: 'avatar-2', online: false },
     { id: 3, name: 'David M.', lastMessage: 'Merci pour le service !', time: 'Mar', unread: 0, avatarId: 'avatar-3', online: true },
     { id: 4, name: 'Vendeur BMW', lastMessage: 'Le prix est négociable.', time: 'Lun', unread: 1, avatarId: 'avatar-1', online: false },
 ];
 
-const messagesData = {
+const initialMessages = {
     1: [
         { id: 'm1', text: 'Bonjour, le véhicule est-il toujours disponible ?', sender: 'me', time: '10:40' },
         { id: 'm2', text: 'Oui, toujours disponible !', sender: 'Jean-Pierre K.', time: '10:42' },
@@ -27,22 +27,53 @@ const messagesData = {
     2: [
         { id: 'm3', text: 'Bonjour, où en est ma commande de plaquettes de frein ?', sender: 'me', time: 'Hier' },
         { id: 'm4', text: 'Votre commande a été expédiée.', sender: 'Zua-Pièces Pro', time: 'Hier' },
-    ]
-}
+    ],
+    3: [],
+    4: []
+};
+
 
 export default function MessagesPage() {
     const [selectedConversationId, setSelectedConversationId] = useState<number | null>(1);
+    const [conversations, setConversations] = useState(initialConversations);
+    const [messages, setMessages] = useState<{[key: number]: any[]}>(initialMessages);
+    const [newMessage, setNewMessage] = useState('');
 
-    const selectedConversation = conversationsData.find(c => c.id === selectedConversationId);
-    const messages = selectedConversationId ? (messagesData as any)[selectedConversationId] || [] : [];
+
+    const selectedConversation = conversations.find(c => c.id === selectedConversationId);
+    const currentMessages = selectedConversationId ? messages[selectedConversationId] || [] : [];
     
     const getAvatar = (id: string) => PlaceHolderImages.find(p => p.id === id);
+
+    const handleSendMessage = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!newMessage.trim() || !selectedConversationId) return;
+
+        const time = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+
+        const messageToAdd = {
+            id: `m${Date.now()}`,
+            text: newMessage,
+            sender: 'me',
+            time: time,
+        };
+
+        setMessages(prevMessages => ({
+            ...prevMessages,
+            [selectedConversationId]: [...(prevMessages[selectedConversationId] || []), messageToAdd],
+        }));
+
+        setNewMessage('');
+    };
 
   return (
     <div className="min-h-screen bg-muted flex flex-col">
       <header className="bg-background p-4 flex items-center justify-between gap-4 shadow-sm sticky top-0 z-10">
         <div className="flex items-center gap-2">
-            <Link href="/home" passHref>
+            <button onClick={() => setSelectedConversationId(null)} className={cn("md:hidden", !selectedConversationId && "hidden")}>
+                 <ArrowLeft className="h-6 w-6" />
+            </button>
+            <Link href="/home" passHref className={cn(selectedConversationId && "hidden md:block")}>
                 <Button variant="ghost" size="icon">
                     <ArrowLeft className="h-6 w-6" />
                 </Button>
@@ -70,7 +101,7 @@ export default function MessagesPage() {
             </div>
             <ScrollArea className="flex-1">
                 <div className="space-y-1">
-                {conversationsData.map(convo => (
+                {conversations.map(convo => (
                     <button key={convo.id} onClick={() => setSelectedConversationId(convo.id)} className={cn("w-full text-left p-3 rounded-lg flex items-center gap-3 transition-colors", selectedConversationId === convo.id ? 'bg-primary/10' : 'hover:bg-muted')}>
                         <Avatar className="h-12 w-12 border-2 border-primary/20">
                             <AvatarImage src={getAvatar(convo.avatarId)?.imageUrl} data-ai-hint={getAvatar(convo.avatarId)?.imageHint}/>
@@ -99,7 +130,7 @@ export default function MessagesPage() {
                 <>
                 <ScrollArea className="flex-1 p-4">
                     <div className="space-y-4">
-                        {messages.map((msg: any) => (
+                        {currentMessages.map((msg: any) => (
                             <div key={msg.id} className={cn("flex items-end gap-2", msg.sender === 'me' ? 'justify-end' : '')}>
                                 {msg.sender !== 'me' && <Avatar className="h-8 w-8"><AvatarImage src={getAvatar(selectedConversation.avatarId)?.imageUrl}/><AvatarFallback>{selectedConversation.name.charAt(0)}</AvatarFallback></Avatar>}
                                 <div className={cn("max-w-xs md:max-w-md lg:max-w-lg p-3 rounded-2xl", msg.sender === 'me' ? 'bg-primary text-primary-foreground rounded-br-none' : 'bg-card text-card-foreground rounded-bl-none')}>
@@ -111,14 +142,19 @@ export default function MessagesPage() {
                     </div>
                 </ScrollArea>
 
-                <div className="p-4 bg-card border-t">
+                <form onSubmit={handleSendMessage} className="p-4 bg-card border-t">
                     <div className="relative">
-                        <Input placeholder="Écrire un message..." className="pr-12 h-12 rounded-full" />
-                        <Button size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full">
+                        <Input 
+                            placeholder="Écrire un message..." 
+                            className="pr-12 h-12 rounded-full" 
+                            value={newMessage}
+                            onChange={(e) => setNewMessage(e.target.value)}
+                        />
+                        <Button type="submit" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full">
                             <Send className="h-5 w-5" />
                         </Button>
                     </div>
-                </div>
+                </form>
                 </>
             ) : (
                 <div className="flex-1 flex items-center justify-center text-center text-muted-foreground">
