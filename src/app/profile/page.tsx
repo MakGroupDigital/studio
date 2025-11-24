@@ -85,6 +85,9 @@ export default function ProfilePage() {
   }
 
   const userInitials = getInitials(userProfile?.firstName, userProfile?.lastName);
+  const displayName = userProfile ? `${userProfile.firstName} ${userProfile.lastName}` : 'Utilisateur';
+  const displayEmail = userProfile?.email || user?.email;
+  const displayPhone = userProfile?.phoneNumber || user?.phoneNumber;
 
   return (
     <div className="bg-muted min-h-screen">
@@ -102,8 +105,11 @@ export default function ProfilePage() {
               {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" data-ai-hint={userAvatar.imageHint} />}
               <AvatarFallback className="text-3xl">{userInitials}</AvatarFallback>
             </Avatar>
-            <h2 className="text-2xl font-bold">{userProfile ? `${userProfile.firstName} ${userProfile.lastName}` : 'Utilisateur'}</h2>
-            <p className="text-muted-foreground">{userProfile?.email || user?.phoneNumber}</p>
+            <h2 className="text-2xl font-bold">{displayName}</h2>
+            <div className="text-muted-foreground mt-2 space-y-1">
+              {displayEmail && <p>{displayEmail}</p>}
+              {displayPhone && <p>{displayPhone}</p>}
+            </div>
           </CardContent>
         </Card>
 
