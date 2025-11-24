@@ -8,6 +8,7 @@ import { ArrowLeft, Share2, MessageSquare, BadgeCheck, Star, ShoppingCart } from
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import {
   Carousel,
   CarouselContent,
@@ -132,7 +133,9 @@ export default function PartDetailsPage() {
                             <p className="text-xs text-muted-foreground">Vendeur Professionnel</p>
                         </div>
                     </div>
-                     <Button variant="outline" size="icon"><MessageSquare className="h-5 w-5"/></Button>
+                     <Link href="/messages" passHref>
+                        <Button variant="outline" size="icon"><MessageSquare className="h-5 w-5"/></Button>
+                     </Link>
                 </CardContent>
             </Card>
         </div>

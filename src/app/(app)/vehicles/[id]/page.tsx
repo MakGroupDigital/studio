@@ -143,10 +143,12 @@ export default function VehicleDetailsPage() {
       <footer className="fixed bottom-0 left-0 w-full bg-background border-t p-3 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
         <div className="flex justify-around items-center gap-3">
              <Button size="lg" variant="outline" className="flex-1">Faire une offre</Button>
-            <Button size="lg" className="flex-1">
-                <MessageSquare className="mr-2 h-5 w-5" />
-                Écrire un message
-            </Button>
+            <Link href="/messages" passHref className="flex-1">
+                <Button size="lg" className="w-full">
+                    <MessageSquare className="mr-2 h-5 w-5" />
+                    Écrire un message
+                </Button>
+            </Link>
         </div>
       </footer>
     </div>
