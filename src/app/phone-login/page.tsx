@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -15,6 +16,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { ArrowLeft } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const phoneFormSchema = z.object({
   phoneNumber: z.string().min(9, { message: "Le numéro de téléphone est trop court." }),
@@ -36,6 +38,7 @@ export default function PhoneLoginPage() {
   const { toast } = useToast();
   const auth = useAuth();
   const firestore = useFirestore();
+  const logoImage = PlaceHolderImages.find(p => p.id === 'app-logo');
   const [isLoading, setIsLoading] = useState(false);
   const [showOtpForm, setShowOtpForm] = useState(false);
 
@@ -129,11 +132,22 @@ export default function PhoneLoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted p-4">
-      <Card className="w-full max-w-md shadow-2xl">
-        <CardHeader>
-           <Button variant="ghost" size="icon" className="absolute top-4 left-4" onClick={() => showOtpForm ? setShowOtpForm(false) : router.back()}>
+      <Card className="w-full max-w-md shadow-2xl relative">
+        <CardHeader className="text-center">
+           <Button variant="ghost" size="icon" className="absolute top-4 left-4 z-10" onClick={() => showOtpForm ? setShowOtpForm(false) : router.back()}>
             <ArrowLeft className="h-4 w-4" />
           </Button>
+          {logoImage && !showOtpForm && (
+            <div className="mx-auto mb-4 relative w-32 h-32 rounded-full overflow-hidden border-4 border-primary/20 shadow-lg">
+              <Image
+                src={logoImage.imageUrl}
+                alt="Zua-Car Logo"
+                fill
+                className="object-cover"
+                data-ai-hint={logoImage.imageHint}
+              />
+            </div>
+          )}
           <CardTitle className="text-center text-2xl font-bold pt-8">
             {showOtpForm ? "Vérifier le code" : "Connexion par téléphone"}
           </CardTitle>
