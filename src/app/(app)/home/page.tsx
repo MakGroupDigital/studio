@@ -27,12 +27,12 @@ import { useToast } from '@/hooks/use-toast';
 
 
 const services = [
-  { name: 'Achat', icon: ShoppingCart, href: '/vehicles', color: 'bg-blue-100 dark:bg-blue-900/50', textColor: 'text-blue-600 dark:text-blue-300' },
-  { name: 'Vente', icon: Tag, href: '/dashboard/vente', color: 'bg-green-100 dark:bg-green-900/50', textColor: 'text-green-600 dark:text-green-300' },
-  { name: 'Pièces', icon: Wrench, href: '/parts', color: 'bg-yellow-100 dark:bg-yellow-900/50', textColor: 'text-yellow-600 dark:text-yellow-300' },
-  { name: 'Location', icon: KeyRound, href: '/vehicleRentalListings', color: 'bg-purple-100 dark:bg-purple-900/50', textColor: 'text-purple-600 dark:text-purple-300' },
-  { name: 'Assurance', icon: ShieldCheck, href: '/insuranceProviders', color: 'bg-red-100 dark:bg-red-900/50', textColor: 'text-red-600 dark:text-red-300' },
-  { name: 'Auto-école', icon: School, href: '/drivingSchools', color: 'bg-indigo-100 dark:bg-indigo-900/50', textColor: 'text-indigo-600 dark:text-indigo-300' },
+  { name: 'Achat', icon: ShoppingCart, href: '/vehicles' },
+  { name: 'Vente', icon: Tag, href: '/dashboard/vente' },
+  { name: 'Pièces', icon: Wrench, href: '/parts' },
+  { name: 'Location', icon: KeyRound, href: '/vehicleRentalListings' },
+  { name: 'Assurance', icon: ShieldCheck, href: '/insuranceProviders' },
+  { name: 'Auto-école', icon: School, href: '/drivingSchools' },
 ];
 
 const popularCars = [
@@ -165,7 +165,7 @@ export default function HomePage() {
          {/* Welcome Header */}
         <div>
             <p className="text-muted-foreground">Bienvenue 👋</p>
-            <p className="font-bold text-2xl tracking-tight">Salut, {userDisplayName}!</p>
+            <p className="font-bold text-2xl tracking-tight">Salut, <span className="text-primary">{userDisplayName}</span>!</p>
         </div>
 
         {/* Search Bar */}
@@ -192,8 +192,8 @@ export default function HomePage() {
                 const Icon = service.icon;
                 return (
                   <Link href={service.href} key={service.name} className="flex flex-col items-center gap-2">
-                    <div className={`flex items-center justify-center w-20 h-20 rounded-2xl ${service.color}`}>
-                       <Icon className={`h-9 w-9 ${service.textColor}`} />
+                    <div className="flex items-center justify-center w-20 h-20 rounded-2xl bg-primary/10">
+                       <Icon className="h-9 w-9 text-primary" />
                     </div>
                     <span className="text-xs font-medium pt-1">{service.name}</span>
                   </Link>

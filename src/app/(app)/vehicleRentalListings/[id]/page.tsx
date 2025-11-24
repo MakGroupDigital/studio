@@ -113,21 +113,21 @@ export default function RentalDetailsPage() {
                             <Clock className="h-6 w-6 text-primary"/>
                             <span className="font-medium">Par Heure</span>
                         </div>
-                        <span className="font-bold text-lg">${rental.pricing.hour.toFixed(2)}</span>
+                        <span className="font-bold text-lg text-primary">${rental.pricing.hour.toFixed(2)}</span>
                     </div>
                      <div className="flex justify-between items-center p-3 bg-muted rounded-lg">
                         <div className="flex items-center gap-3">
                             <Sun className="h-6 w-6 text-primary"/>
                             <span className="font-medium">Par Jour</span>
                         </div>
-                        <span className="font-bold text-lg">${rental.pricing.day.toFixed(2)}</span>
+                        <span className="font-bold text-lg text-primary">${rental.pricing.day.toFixed(2)}</span>
                     </div>
                      <div className="flex justify-between items-center p-3 bg-muted rounded-lg">
                         <div className="flex items-center gap-3">
                             <Calendar className="h-6 w-6 text-primary"/>
                             <span className="font-medium">Par Semaine</span>
                         </div>
-                        <span className="font-bold text-lg">${rental.pricing.week.toFixed(2)}</span>
+                        <span className="font-bold text-lg text-primary">${rental.pricing.week.toFixed(2)}</span>
                     </div>
                 </CardContent>
             </Card>
@@ -161,7 +161,7 @@ export default function RentalDetailsPage() {
                 Planifier
             </Button>
             <Button size="lg" className="flex-1">
-                Réserver
+                Louer
             </Button>
         </div>
       </footer>

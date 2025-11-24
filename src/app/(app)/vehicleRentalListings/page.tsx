@@ -11,10 +11,10 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Input } from '@/components/ui/input';
 
 const rentalVehicles = [
-  { id: 'rental-yaris', model: 'Toyota Yaris', price: '30/jour', rating: 4.8, seats: 5, imageId: 'car-tesla-model-3' },
-  { id: 'rental-rav4', model: 'Toyota RAV4', price: '50/jour', rating: 4.9, seats: 5, imageId: 'car-cadillac-escalade' },
-  { id: 'rental-hiace', model: 'Toyota Hiace', price: '70/jour', rating: 4.7, seats: 12, imageId: 'car-tesla-model-x' },
-  { id: 'rental-corolla', model: 'Toyota Corolla', price: '35/jour', rating: 4.6, seats: 5, imageId: 'car-bmw-series-3' },
+  { id: 'rental-yaris', model: 'Toyota Yaris', price: '30', rating: 4.8, seats: 5, imageId: 'car-tesla-model-3' },
+  { id: 'rental-rav4', model: 'Toyota RAV4', price: '50', rating: 4.9, seats: 5, imageId: 'car-cadillac-escalade' },
+  { id: 'rental-hiace', model: 'Toyota Hiace', price: '70', rating: 4.7, seats: 12, imageId: 'car-tesla-model-x' },
+  { id: 'rental-corolla', model: 'Toyota Corolla', price: '35', rating: 4.6, seats: 5, imageId: 'car-bmw-series-3' },
 ];
 
 export default function VehicleRentalPage() {
@@ -91,7 +91,7 @@ export default function VehicleRentalPage() {
                             <span>{vehicle.seats} places</span>
                           </div>
                           <div className="flex items-center justify-between mt-3">
-                             <p className="font-extrabold text-lg text-primary">${vehicle.price}</p>
+                             <p className="font-extrabold text-lg text-primary">${vehicle.price}<span className="text-sm font-normal text-muted-foreground">/jour</span></p>
                              <Button size="sm" className="bg-primary/90">Louer</Button>
                           </div>
                         </div>
