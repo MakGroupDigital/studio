@@ -67,7 +67,7 @@ export default function SignupPage() {
         title: "Inscription réussie !",
         description: "Votre compte a été créé. Bienvenue !",
       });
-      router.push('/home');
+      router.push('/complete-profile');
     } catch (error: any) {
       console.error("Signup Error:", error);
       toast({
