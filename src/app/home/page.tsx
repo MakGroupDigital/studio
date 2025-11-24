@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { Bell, Heart, Home, Search, Settings, SlidersHorizontal, Star, MessageCircle, HeartPulse, MapPin, ShoppingCart, Tag, Wrench, KeyRound, ShieldCheck, School, Loader2 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -37,6 +37,16 @@ export default function HomePage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const logoImage = PlaceHolderImages.find(p => p.id === 'app-logo');
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredCars = useMemo(() => {
+    if (!searchTerm) {
+      return popularCars;
+    }
+    return popularCars.filter(car =>
+      car.model.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [searchTerm]);
 
 
   const userDocRef = useMemoFirebase(() => {
@@ -125,7 +135,12 @@ export default function HomePage() {
         <div className="flex items-center gap-3">
           <div className="relative flex-grow">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input placeholder="Rechercher une voiture..." className="pl-12 rounded-full h-14 bg-card border-none focus-visible:ring-primary shadow-sm" />
+            <Input 
+              placeholder="Rechercher une voiture..." 
+              className="pl-12 rounded-full h-14 bg-card border-none focus-visible:ring-primary shadow-sm"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
           </div>
           <Button size="icon" className="rounded-full h-14 w-14 bg-primary text-primary-foreground shadow-lg shadow-primary/30">
             <SlidersHorizontal className="h-6 w-6" />
@@ -160,7 +175,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            {popularCars.map((car) => {
+            {filteredCars.map((car) => {
               const carImage = PlaceHolderImages.find(p => p.id === car.imageId);
               return (
                 <Card key={car.model} className="rounded-2xl overflow-hidden group shadow-md border-none">

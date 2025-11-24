@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowLeft, Search, Filter, ShoppingCart, Star } from 'lucide-react';
@@ -11,14 +12,35 @@ import { Input } from '@/components/ui/input';
 
 const categories = ['Moteur', 'Freinage', 'Suspension', 'Éclairage', 'Filtres'];
 
-const parts = [
-  { id: '1', name: 'Filtre à huile', compatibility: 'Toyota, BMW', price: '15.99', rating: 4.5, imageId: 'part-oil-filter' },
-  { id: '2', name: 'Plaquettes de frein', compatibility: 'Tous modèles', price: '45.50', rating: 4.8, imageId: 'part-brake-pads' },
-  { id: '3', name: 'Amortisseur avant', compatibility: 'SUV, 4x4', price: '120.00', rating: 4.7, imageId: 'part-shock-absorber' },
-  { id: '4', name: 'Ampoule de phare LED', compatibility: 'H4, H7', price: '25.00', rating: 4.9, imageId: 'part-led-bulb' },
+const partsData = [
+  { id: '1', name: 'Filtre à huile', compatibility: 'Toyota, BMW', price: '15.99', rating: 4.5, imageId: 'part-oil-filter', category: 'Filtres' },
+  { id: '2', name: 'Plaquettes de frein', compatibility: 'Tous modèles', price: '45.50', rating: 4.8, imageId: 'part-brake-pads', category: 'Freinage' },
+  { id: '3', name: 'Amortisseur avant', compatibility: 'SUV, 4x4', price: '120.00', rating: 4.7, imageId: 'part-shock-absorber', category: 'Suspension' },
+  { id: '4', name: 'Ampoule de phare LED', compatibility: 'H4, H7', price: '25.00', rating: 4.9, imageId: 'part-led-bulb', category: 'Éclairage' },
+  { id: '5', name: 'Bougie d\'allumage', compatibility: 'Moteurs essence', price: '8.50', rating: 4.6, imageId: 'part-oil-filter', category: 'Moteur' },
 ];
 
 export default function PartsPage() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+
+  const parts = useMemo(() => {
+    let filteredParts = partsData;
+
+    if (selectedCategory) {
+      filteredParts = filteredParts.filter(part => part.category === selectedCategory);
+    }
+
+    if (searchTerm) {
+      filteredParts = filteredParts.filter(part =>
+        part.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        part.compatibility.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
+
+    return filteredParts;
+  }, [searchTerm, selectedCategory]);
+
   return (
     <div className="min-h-screen bg-muted">
       <header className="bg-background p-4 flex items-center gap-4 shadow-sm sticky top-0 z-20">
@@ -36,7 +58,12 @@ export default function PartsPage() {
             <div className="flex items-center gap-3">
               <div className="relative flex-grow">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input placeholder="Rechercher une pièce..." className="pl-12 rounded-full h-12 bg-card border-none focus-visible:ring-primary shadow-sm" />
+                <Input 
+                  placeholder="Rechercher une pièce..." 
+                  className="pl-12 rounded-full h-12 bg-card border-none focus-visible:ring-primary shadow-sm"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
               </div>
               <Button size="icon" variant="outline" className="rounded-full h-12 w-12 bg-card shadow-sm">
                 <Filter className="h-5 w-5" />
@@ -44,8 +71,22 @@ export default function PartsPage() {
             </div>
 
             <div className="flex gap-2 overflow-x-auto mt-4 pb-2">
+                <Button 
+                  variant={!selectedCategory ? 'default' : 'outline'} 
+                  size="sm" 
+                  className="bg-card rounded-full whitespace-nowrap"
+                  onClick={() => setSelectedCategory(null)}
+                >
+                  Tout
+                </Button>
                 {categories.map((category) => (
-                    <Button key={category} variant="outline" size="sm" className="bg-card rounded-full whitespace-nowrap">
+                    <Button 
+                      key={category} 
+                      variant={selectedCategory === category ? 'default' : 'outline'} 
+                      size="sm" 
+                      className="bg-card rounded-full whitespace-nowrap"
+                      onClick={() => setSelectedCategory(category)}
+                    >
                         {category}
                     </Button>
                 ))}
