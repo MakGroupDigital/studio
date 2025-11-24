@@ -78,14 +78,14 @@ export default function HomePage() {
              <Button variant="ghost" size="icon" className="rounded-full bg-card shadow">
                <Bell className="h-5 w-5" />
              </Button>
-            {userAvatar && (
+            
               <Link href="/profile">
                 <Avatar className="h-10 w-10 border-2 border-primary/50">
-                    <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" data-ai-hint={userAvatar.imageHint}/>
+                    {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" data-ai-hint={userAvatar.imageHint}/>}
                     <AvatarFallback>{userInitials}</AvatarFallback>
                 </Avatar>
               </Link>
-            )}
+            
            </div>
         </div>
       </header>
@@ -176,21 +176,21 @@ export default function HomePage() {
       </main>
 
        {/* Bottom Navigation */}
-      <footer className="sticky bottom-0 bg-background/80 backdrop-blur-xl p-3 border-t">
+      <footer className="sticky bottom-0 bg-primary p-3">
         <div className="flex items-center justify-around">
-            <Button variant="ghost" className="flex flex-col items-center h-auto p-2 text-primary">
+            <Button variant="ghost" className="flex flex-col items-center h-auto p-2 text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground">
                 <Home className="h-6 w-6"/>
-                <span className="text-xs mt-1">Accueil</span>
+                <span className="text-xs mt-1 font-semibold">Accueil</span>
             </Button>
-             <Button variant="ghost" className="flex flex-col items-center h-auto p-2 text-muted-foreground">
+             <Button variant="ghost" className="flex flex-col items-center h-auto p-2 text-primary-foreground/70 hover:bg-primary/80 hover:text-primary-foreground">
                 <HeartPulse className="h-6 w-6"/>
                 <span className="text-xs mt-1">Favoris</span>
             </Button>
-             <Button variant="ghost" className="flex flex-col items-center h-auto p-2 text-muted-foreground">
+             <Button variant="ghost" className="flex flex-col items-center h-auto p-2 text-primary-foreground/70 hover:bg-primary/80 hover:text-primary-foreground">
                 <MessageCircle className="h-6 w-6"/>
                 <span className="text-xs mt-1">Messages</span>
             </Button>
-             <Button variant="ghost" className="flex flex-col items-center h-auto p-2 text-muted-foreground">
+             <Button variant="ghost" className="flex flex-col items-center h-auto p-2 text-primary-foreground/70 hover:bg-primary/80 hover:text-primary-foreground">
                 <Settings className="h-6 w-6"/>
                 <span className="text-xs mt-1">Réglages</span>
             </Button>
