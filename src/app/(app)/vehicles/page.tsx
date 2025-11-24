@@ -18,12 +18,12 @@ const brands = [
 ];
 
 const vehiclesData = [
-  { model: 'Tesla Model 3', price: '25,180', rating: 4.5, imageId: 'car-tesla-model-3', brand: 'Tesla' },
-  { model: 'Tesla Model X', price: '28,180', rating: 4.8, imageId: 'car-tesla-model-x', brand: 'Tesla' },
-  { model: 'BMW Series 3', price: '32,500', rating: 4.7, imageId: 'car-bmw-series-3', brand: 'BMW' },
-  { model: 'Cadillac Escalade', price: '55,000', rating: 4.9, imageId: 'car-cadillac-escalade', brand: 'Cadillac' },
-  { model: 'Toyota Prado', price: '45,000', rating: 4.6, imageId: 'car-bmw-series-3', brand: 'Toyota' }, // Placeholder image
-  { model: 'Mazda CX-5', price: '29,000', rating: 4.7, imageId: 'car-tesla-model-x', brand: 'Mazda' }, // Placeholder image
+  { id: 'tesla-model-3', model: 'Tesla Model 3', price: '25,180', rating: 4.5, imageId: 'car-tesla-model-3', brand: 'Tesla' },
+  { id: 'tesla-model-x', model: 'Tesla Model X', price: '28,180', rating: 4.8, imageId: 'car-tesla-model-x', brand: 'Tesla' },
+  { id: 'bmw-series-3', model: 'BMW Series 3', price: '32,500', rating: 4.7, imageId: 'car-bmw-series-3', brand: 'BMW' },
+  { id: 'cadillac-escalade', model: 'Cadillac Escalade', price: '55,000', rating: 4.9, imageId: 'car-cadillac-escalade', brand: 'Cadillac' },
+  { id: 'toyota-prado', model: 'Toyota Prado', price: '45,000', rating: 4.6, imageId: 'car-bmw-series-3', brand: 'Toyota' }, // Placeholder image
+  { id: 'mazda-cx-5', model: 'Mazda CX-5', price: '29,000', rating: 4.7, imageId: 'car-tesla-model-x', brand: 'Mazda' }, // Placeholder image
 ];
 
 
@@ -107,35 +107,38 @@ export default function VehiclesPage() {
           {vehicles.map((car) => {
               const carImage = PlaceHolderImages.find(p => p.id === car.imageId);
               return (
-                <Card key={car.model} className="rounded-2xl overflow-hidden group shadow-md border-none">
-                  <CardContent className="p-3">
-                    <div className="relative">
-                      <Button variant="ghost" size="icon" className="absolute top-2 left-2 h-7 w-7 rounded-full bg-black/30 text-white hover:bg-black/50 hover:text-red-500">
-                        <Heart className="h-4 w-4" />
-                      </Button>
-                      {carImage && (
-                        <Image
-                          src={carImage.imageUrl}
-                          alt={car.model}
-                          width={300}
-                          height={200}
-                          className="rounded-lg w-full aspect-[4/3] object-cover"
-                          data-ai-hint={carImage.imageHint}
-                        />
-                      )}
-                    </div>
-                    <div className="pt-3">
-                      <h3 className="font-bold text-md truncate">{car.model}</h3>
-                      <div className="flex items-center justify-between mt-2">
-                         <p className="font-bold text-sm text-primary">${car.price}</p>
-                        <div className="flex items-center gap-1 text-sm">
-                          <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                          <span className="font-bold">{car.rating}</span>
+                <Link key={car.id} href={`/vehicles/${car.id}`} passHref>
+                    <Card className="rounded-2xl overflow-hidden group shadow-md border-none h-full">
+                      <CardContent className="p-3 flex flex-col h-full">
+                        <div className="relative">
+                          <Button variant="ghost" size="icon" className="absolute top-2 left-2 h-7 w-7 rounded-full bg-black/30 text-white hover:bg-black/50 hover:text-red-500 z-10">
+                            <Heart className="h-4 w-4" />
+                          </Button>
+                          {carImage && (
+                            <Image
+                              src={carImage.imageUrl}
+                              alt={car.model}
+                              width={300}
+                              height={200}
+                              className="rounded-lg w-full aspect-[4/3] object-cover"
+                              data-ai-hint={carImage.imageHint}
+                            />
+                          )}
                         </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                        <div className="pt-3 flex flex-col flex-grow">
+                          <h3 className="font-bold text-md truncate">{car.model}</h3>
+                          <div className="flex-grow" />
+                          <div className="flex items-center justify-between mt-2">
+                             <p className="font-bold text-sm text-primary">${car.price}</p>
+                            <div className="flex items-center gap-1 text-sm">
+                              <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                              <span className="font-bold">{car.rating}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                </Link>
               );
             })}
         </div>
