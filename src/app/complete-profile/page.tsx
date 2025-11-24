@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -14,6 +15,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Loader2 } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { cn } from '@/lib/utils';
+
 
 const formSchema = z.object({
   firstName: z.string().min(2, { message: "Le prénom doit contenir au moins 2 caractères." }),
@@ -27,6 +31,7 @@ export default function CompleteProfilePage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const [isLoading, setIsLoading] = useState(false);
+  const logoImage = PlaceHolderImages.find(p => p.id === 'app-logo');
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -83,8 +88,27 @@ export default function CompleteProfilePage() {
 
   if (isUserLoading || !user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-muted">
-        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      <div className={cn(
+        "flex h-screen flex-col items-center justify-center bg-background text-foreground",
+      )}>
+        <div className="flex flex-col items-center gap-8">
+          {logoImage && (
+            <div className="relative w-36 h-36 rounded-full overflow-hidden border-4 border-primary/20 shadow-lg animate-pulse">
+              <Image
+                src={logoImage.imageUrl}
+                alt={logoImage.description}
+                fill
+                className="object-cover"
+                priority
+                data-ai-hint={logoImage.imageHint}
+              />
+            </div>
+          )}
+          <div className="flex items-center gap-4 text-muted-foreground">
+            <Loader2 className="w-8 h-8 animate-spin" />
+            <p className="text-lg font-semibold">Chargement...</p>
+          </div>
+        </div>
       </div>
     );
   }

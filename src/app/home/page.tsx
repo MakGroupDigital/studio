@@ -12,6 +12,8 @@ import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
+import { cn } from '@/lib/utils';
+
 
 const services = [
   { name: 'Achat', icon: ShoppingCart, color: 'bg-blue-100 dark:bg-blue-900/50', textColor: 'text-blue-600 dark:text-blue-300' },
@@ -34,6 +36,8 @@ export default function HomePage() {
   const userAvatar = PlaceHolderImages.find(p => p.id === 'avatar-1');
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
+  const logoImage = PlaceHolderImages.find(p => p.id === 'app-logo');
+
 
   const userDocRef = useMemoFirebase(() => {
     if (!user) return null;
@@ -54,9 +58,28 @@ export default function HomePage() {
   
   if (isUserLoading || isProfileLoading) {
     return (
-        <div className="flex min-h-screen items-center justify-center bg-muted">
-            <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      <div className={cn(
+        "flex h-screen flex-col items-center justify-center bg-background text-foreground",
+      )}>
+        <div className="flex flex-col items-center gap-8">
+          {logoImage && (
+            <div className="relative w-36 h-36 rounded-full overflow-hidden border-4 border-primary/20 shadow-lg animate-pulse">
+              <Image
+                src={logoImage.imageUrl}
+                alt={logoImage.description}
+                fill
+                className="object-cover"
+                priority
+                data-ai-hint={logoImage.imageHint}
+              />
+            </div>
+          )}
+          <div className="flex items-center gap-4 text-muted-foreground">
+            <Loader2 className="w-8 h-8 animate-spin" />
+            <p className="text-lg font-semibold">Chargement...</p>
+          </div>
         </div>
+      </div>
     );
   }
 
