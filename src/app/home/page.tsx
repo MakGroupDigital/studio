@@ -1,13 +1,17 @@
+
 'use client';
 
+import { useMemo } from 'react';
 import Image from 'next/image';
-import { Bell, Heart, Home, Search, Settings, SlidersHorizontal, Star, MessageCircle, HeartPulse, MapPin, ShoppingCart, Tag, Wrench, KeyRound, ShieldCheck, School } from 'lucide-react';
+import { Bell, Heart, Home, Search, Settings, SlidersHorizontal, Star, MessageCircle, HeartPulse, MapPin, ShoppingCart, Tag, Wrench, KeyRound, ShieldCheck, School, Loader2 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
 
 const services = [
   { name: 'Achat', icon: ShoppingCart },
@@ -28,7 +32,37 @@ const popularCars = [
 
 export default function HomePage() {
   const userAvatar = PlaceHolderImages.find(p => p.id === 'avatar-1');
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+
+  const userDocRef = useMemoFirebase(() => {
+    if (!user) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [firestore, user]);
+
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
+
+  const getInitials = (firstName?: string, lastName?: string) => {
+    if (firstName && lastName) {
+      return `${firstName.charAt(0)}${lastName.charAt(0)}`;
+    }
+    if (firstName) {
+        return firstName.substring(0, 2);
+    }
+    return 'ZU';
+  };
   
+  if (isUserLoading || isProfileLoading) {
+    return (
+        <div className="flex min-h-screen items-center justify-center bg-muted">
+            <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        </div>
+    );
+  }
+
+  const userDisplayName = userProfile ? `${userProfile.firstName} ${userProfile.lastName}` : 'Utilisateur';
+  const userInitials = getInitials(userProfile?.firstName, userProfile?.lastName);
+
   return (
     <div className="bg-muted min-h-screen font-body text-foreground">
       {/* Top User Info Bar */}
@@ -42,7 +76,7 @@ export default function HomePage() {
              {userAvatar && (
                 <Avatar className="h-10 w-10">
                     <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" data-ai-hint={userAvatar.imageHint}/>
-                    <AvatarFallback>SR</AvatarFallback>
+                    <AvatarFallback>{userInitials}</AvatarFallback>
                 </Avatar>
             )}
           </CardContent>
@@ -58,13 +92,13 @@ export default function HomePage() {
               <div className="flex items-center gap-3">
                 {userAvatar && (
                     <Avatar className="h-12 w-12">
-                        <AvatarImage src={userAvatar.imageUrl} alt="Shahinur Rahman" data-ai-hint={userAvatar.imageHint}/>
-                        <AvatarFallback>SR</AvatarFallback>
+                        <AvatarImage src={userAvatar.imageUrl} alt={userDisplayName} data-ai-hint={userAvatar.imageHint}/>
+                        <AvatarFallback>{userInitials}</AvatarFallback>
                     </Avatar>
                 )}
                 <div>
                   <p className="text-xs text-muted-foreground">Bienvenue 👋</p>
-                  <p className="font-bold text-lg">Shahinur Rahman</p>
+                  <p className="font-bold text-lg">{userDisplayName}</p>
                 </div>
               </div>
               <Button variant="ghost" size="icon" className="rounded-full">
@@ -170,3 +204,4 @@ export default function HomePage() {
     </div>
   );
 }
+
