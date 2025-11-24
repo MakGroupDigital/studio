@@ -81,7 +81,18 @@ export default function SignupPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted p-4">
       <Card className="w-full max-w-md shadow-2xl">
-        <CardHeader className="text-center">
+        <CardHeader className="text-center space-y-4">
+           {logoImage && (
+            <div className="mx-auto relative w-32 h-32 rounded-full overflow-hidden border-4 border-primary/20 shadow-lg">
+              <Image
+                src={logoImage.imageUrl}
+                alt="Zua-Car Logo"
+                fill
+                className="object-cover"
+                data-ai-hint={logoImage.imageHint}
+              />
+            </div>
+          )}
           <CardTitle className="text-2xl font-bold">Créer un compte</CardTitle>
         </CardHeader>
         <CardContent>

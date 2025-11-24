@@ -64,12 +64,12 @@ export default function LoginPage() {
       <Card className="w-full max-w-md shadow-2xl">
         <CardHeader className="text-center">
           {logoImage && (
-            <div className="mx-auto mb-4 h-24 w-24 relative">
+            <div className="mx-auto mb-4 relative w-32 h-32 rounded-full overflow-hidden border-4 border-primary/20 shadow-lg">
               <Image
                 src={logoImage.imageUrl}
                 alt="Zua-Car Logo"
                 fill
-                className="object-contain"
+                className="object-cover"
                 data-ai-hint={logoImage.imageHint}
               />
             </div>
