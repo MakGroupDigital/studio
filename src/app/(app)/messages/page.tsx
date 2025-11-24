@@ -3,7 +3,6 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { ArrowLeft, Send, Search, MessageCircle } from 'lucide-react';
@@ -19,7 +18,7 @@ const initialConversations = [
     { id: 4, name: 'Vendeur BMW', lastMessage: 'Le prix est négociable.', time: 'Lun', unread: 1, avatarId: 'avatar-1', online: false },
 ];
 
-const initialMessages = {
+const initialMessages: { [key: number]: any[] } = {
     1: [
         { id: 'm1', text: 'Bonjour, le véhicule est-il toujours disponible ?', sender: 'me', time: '10:40' },
         { id: 'm2', text: 'Oui, toujours disponible !', sender: 'Jean-Pierre K.', time: '10:42' },
@@ -38,7 +37,7 @@ const initialMessages = {
 
 
 export default function MessagesPage() {
-    const [selectedConversationId, setSelectedConversationId] = useState<number | null>(1);
+    const [selectedConversationId, setSelectedConversationId] = useState<number | null>(null);
     const [conversations, setConversations] = useState(initialConversations);
     const [messages, setMessages] = useState<{[key: number]: any[]}>(initialMessages);
     const [newMessage, setNewMessage] = useState('');
@@ -62,13 +61,39 @@ export default function MessagesPage() {
             time: time,
         };
 
-        setMessages(prevMessages => ({
-            ...prevMessages,
-            [selectedConversationId]: [...(prevMessages[selectedConversationId] || []), messageToAdd],
-        }));
+        setMessages(prevMessages => {
+            const newMessagesForConvo = [...(prevMessages[selectedConversationId] || []), messageToAdd];
+            return {
+                ...prevMessages,
+                [selectedConversationId]: newMessagesForConvo,
+            };
+        });
+
+        // Also update the last message in the conversation list
+        setConversations(prevConvos => 
+            prevConvos.map(convo => 
+                convo.id === selectedConversationId 
+                ? { ...convo, lastMessage: newMessage, time: time }
+                : convo
+            )
+        );
 
         setNewMessage('');
     };
+
+    useEffect(() => {
+        // Auto-select first conversation on desktop if none is selected
+        const handleResize = () => {
+            if (window.innerWidth >= 768 && selectedConversationId === null) {
+                setSelectedConversationId(initialConversations[0]?.id || null);
+            }
+        };
+
+        handleResize(); // Run on initial mount
+        window.addEventListener('resize', handleResize);
+
+        return () => window.removeEventListener('resize', handleResize);
+    }, [selectedConversationId]);
 
     useEffect(() => {
         if (scrollAreaRef.current) {
@@ -77,17 +102,17 @@ export default function MessagesPage() {
                 scrollContainer.scrollTop = scrollContainer.scrollHeight;
             }
         }
-    }, [currentMessages]);
+    }, [currentMessages, selectedConversationId]);
 
 
   return (
-    <div className="h-full flex flex-col">
-      <header className="bg-background p-4 flex items-center justify-between gap-4 shadow-sm shrink-0">
+    <div className="h-full flex flex-col bg-muted">
+      <header className="bg-background p-4 flex items-center justify-between gap-4 shadow-sm shrink-0 sticky top-0 z-10">
         <div className="flex items-center gap-2">
-            <button onClick={() => setSelectedConversationId(null)} className={cn("md:hidden", !selectedConversationId && "hidden")}>
+            <Button variant="ghost" size="icon" onClick={() => setSelectedConversationId(null)} className={cn("md:hidden", !selectedConversationId && "hidden")}>
                  <ArrowLeft className="h-6 w-6" />
-            </button>
-            <Link href="/home" passHref className={cn("hidden", selectedConversationId && "md:hidden")}>
+            </Button>
+            <Link href="/home" passHref className={cn("md:hidden", selectedConversationId ? "hidden" : "flex")}>
                 <Button variant="ghost" size="icon">
                     <ArrowLeft className="h-6 w-6" />
                 </Button>
@@ -106,15 +131,15 @@ export default function MessagesPage() {
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col md:flex-row overflow-hidden">
+      <main className="flex-1 flex md:flex-row overflow-hidden">
         {/* Conversations List */}
-        <aside className={cn("w-full md:w-1/3 lg:w-1/4 bg-card border-r p-2 flex flex-col", selectedConversationId && "hidden md:flex")}>
-            <div className="relative mb-2 shrink-0">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+        <aside className={cn("w-full md:w-1/3 lg:w-1/4 bg-card border-r flex flex-col", selectedConversationId && "hidden md:flex")}>
+            <div className="relative p-2 shrink-0">
+                <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input placeholder="Rechercher..." className="pl-10 h-11 rounded-full bg-muted border-none" />
             </div>
             <ScrollArea className="flex-1">
-                <div className="space-y-1">
+                <div className="space-y-1 p-2">
                 {conversations.map(convo => (
                     <button key={convo.id} onClick={() => setSelectedConversationId(convo.id)} className={cn("w-full text-left p-3 rounded-lg flex items-center gap-3 transition-colors", selectedConversationId === convo.id ? 'bg-primary/10' : 'hover:bg-muted')}>
                         <Avatar className="h-12 w-12 border-2 border-primary/20">
@@ -139,7 +164,7 @@ export default function MessagesPage() {
         </aside>
 
         {/* Chat Window */}
-         <section className={cn("flex-1 flex-col bg-background", selectedConversationId ? "flex" : "hidden md:flex")}>
+         <div className={cn("flex-1 flex-col bg-background", selectedConversationId ? "flex" : "hidden md:flex")}>
             {selectedConversation ? (
                 <>
                 <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
@@ -156,12 +181,12 @@ export default function MessagesPage() {
                     </div>
                 </ScrollArea>
 
-                <div className="p-4 bg-card border-t shrink-0">
+                <footer className="p-4 bg-card border-t shrink-0">
                     <form onSubmit={handleSendMessage}>
                         <div className="relative">
                             <Input 
                                 placeholder="Écrire un message..." 
-                                className="pr-12 h-12 rounded-full" 
+                                className="pr-12 h-12 rounded-full bg-muted border-none" 
                                 value={newMessage}
                                 onChange={(e) => setNewMessage(e.target.value)}
                             />
@@ -170,10 +195,10 @@ export default function MessagesPage() {
                             </Button>
                         </div>
                     </form>
-                </div>
+                </footer>
                 </>
             ) : (
-                <div className="flex-1 flex items-center justify-center text-center text-muted-foreground">
+                <div className="flex-1 hidden md:flex items-center justify-center text-center text-muted-foreground">
                     <div>
                         <MessageCircle className="h-16 w-16 mx-auto mb-4"/>
                         <h2 className="text-xl font-semibold">Sélectionnez une conversation</h2>
@@ -181,7 +206,7 @@ export default function MessagesPage() {
                     </div>
                 </div>
             )}
-        </section>
+        </div>
       </main>
     </div>
   );
