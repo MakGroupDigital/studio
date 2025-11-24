@@ -1,40 +1,38 @@
+
 'use client';
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { Home, HeartPulse, MessageCircle, Settings } from 'lucide-react';
+import { Home, Heart, MessageCircle, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
 
 const navItems = [
   { href: '/home', icon: Home, label: 'Accueil' },
-  { href: '/favorites', icon: HeartPulse, label: 'Favoris' },
+  { href: '/favorites', icon: Heart, label: 'Favoris' },
   { href: '/messages', icon: MessageCircle, label: 'Messages' },
-  { href: '/profile', icon: Settings, label: 'Réglages' },
+  { href: '/profile', icon: User, label: 'Profil' },
 ];
 
 export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <footer className="sticky bottom-0 bg-primary p-3">
-      <div className="flex items-center justify-around">
+    <footer className="fixed bottom-0 left-0 right-0 h-[76px] bg-card border-t shadow-[0_-4px_12px_rgba(0,0,0,0.05)] md:hidden">
+      <div className="flex h-full items-center justify-around">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
           return (
             <Link href={item.href} key={item.label} passHref>
-              <Button
-                variant="ghost"
+              <div
                 className={cn(
-                  'flex flex-col items-center h-auto p-2',
-                  isActive ? 'text-primary-foreground' : 'text-primary-foreground/70',
-                  'hover:bg-primary/80 hover:text-primary-foreground'
+                  'flex flex-col items-center justify-center gap-1 w-16 transition-colors',
+                  isActive ? 'text-primary' : 'text-muted-foreground hover:text-primary'
                 )}
               >
-                <Icon className="h-6 w-6" />
-                <span className={cn('text-xs mt-1', isActive ? 'font-semibold' : 'font-normal')}>{item.label}</span>
-              </Button>
+                <Icon className={cn("h-6 w-6", isActive && 'fill-current')} />
+                <span className={cn('text-xs', isActive ? 'font-bold' : 'font-normal')}>{item.label}</span>
+              </div>
             </Link>
           );
         })}
