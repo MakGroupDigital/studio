@@ -56,24 +56,19 @@ service cloud.firestore {
     function isExistingOwner(userId) {
       return isOwner(userId) && exists(path(request.path));
     }
-
+    
     /**
-     * On create, validates that the user document's internal 'id' field
-     * is consistent with the document's ID in the path. This enforces
-     * relational integrity from the start.
-     * @param userId The user ID from the document path.
+     * Validates that the user document's internal 'id' field
+     * is consistent with the document's ID in the path during a create operation.
      */
     function hasConsistentIdOnCreate(userId) {
       return request.resource.data.id == userId;
     }
 
     /**
-     * On update, ensures the document's internal 'id' field is immutable.
-     * This prevents the core relational link of the user document from being changed.
+     * Ensures the document's internal 'id' field is immutable during an update.
      */
     function hasImmutableId() {
-      // This check on the final merged state allows for partial updates (client
-      // doesn't have to re-send the 'id') while still securing the field.
       return request.resource.data.id == resource.data.id;
     }
 
@@ -95,14 +90,14 @@ service cloud.firestore {
 
       // WRITE: A user can create, update, and delete ONLY their own document.
       // `create` requires the internal `id` to match the path `userId`.
-      allow create: if isOwner(userId) && hasConsistentIdOnCreate(userId);
       // `update` requires the owner to be acting on an existing document and ensures the `id` is not changed.
-      allow update: if isExistingOwner(userId) && hasImmutableId();
+      allow write: if isOwner(userId) && (
+        (exists(path(request.path)) == false && hasConsistentIdOnCreate(userId)) || // Create
+        (exists(path(request.path)) == true && hasImmutableId()) // Update
+      );
+      
       // `delete` requires the owner to be acting on an existing document.
       allow delete: if isExistingOwner(userId);
-      
-      // Allow write (create or update) for owner
-      allow write: if isOwner(userId);
     }
   }
 }
