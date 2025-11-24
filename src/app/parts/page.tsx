@@ -1,12 +1,27 @@
 
+'use client';
+
 import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { ArrowLeft, Search, Filter, ShoppingCart, Star } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Input } from '@/components/ui/input';
+
+const categories = ['Moteur', 'Freinage', 'Suspension', 'Éclairage', 'Filtres'];
+
+const parts = [
+  { id: '1', name: 'Filtre à huile', compatibility: 'Toyota, BMW', price: '15.99', rating: 4.5, imageId: 'part-oil-filter' },
+  { id: '2', name: 'Plaquettes de frein', compatibility: 'Tous modèles', price: '45.50', rating: 4.8, imageId: 'part-brake-pads' },
+  { id: '3', name: 'Amortisseur avant', compatibility: 'SUV, 4x4', price: '120.00', rating: 4.7, imageId: 'part-shock-absorber' },
+  { id: '4', name: 'Ampoule de phare LED', compatibility: 'H4, H7', price: '25.00', rating: 4.9, imageId: 'part-led-bulb' },
+];
 
 export default function PartsPage() {
   return (
     <div className="min-h-screen bg-muted">
-      <header className="bg-background p-4 flex items-center gap-4 shadow-sm">
+      <header className="bg-background p-4 flex items-center gap-4 shadow-sm sticky top-0 z-20">
         <Link href="/home" passHref>
             <Button variant="ghost" size="icon">
                 <ArrowLeft className="h-6 w-6" />
@@ -14,9 +29,63 @@ export default function PartsPage() {
         </Link>
         <h1 className="text-xl font-bold">Pièces Détachées</h1>
       </header>
-      <main className="p-4">
-        <p>Liste des pièces auto disponibles.</p>
-        {/* Le contenu de la liste des pièces sera ajouté ici */}
+      
+      <main className="p-4 space-y-4">
+        {/* Search and Filter Bar */}
+        <div className="sticky top-[73px] bg-muted z-10 py-2">
+            <div className="flex items-center gap-3">
+              <div className="relative flex-grow">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input placeholder="Rechercher une pièce..." className="pl-12 rounded-full h-12 bg-card border-none focus-visible:ring-primary shadow-sm" />
+              </div>
+              <Button size="icon" variant="outline" className="rounded-full h-12 w-12 bg-card shadow-sm">
+                <Filter className="h-5 w-5" />
+              </Button>
+            </div>
+
+            <div className="flex gap-2 overflow-x-auto mt-4 pb-2">
+                {categories.map((category) => (
+                    <Button key={category} variant="outline" size="sm" className="bg-card rounded-full whitespace-nowrap">
+                        {category}
+                    </Button>
+                ))}
+            </div>
+        </div>
+
+        {/* Parts Grid */}
+        <div className="grid grid-cols-2 gap-4">
+          {parts.map((part) => {
+            const partImage = PlaceHolderImages.find(p => p.id === part.imageId);
+            return (
+              <Card key={part.id} className="rounded-2xl overflow-hidden group shadow-md border-none">
+                <CardContent className="p-3">
+                  <div className="relative bg-muted rounded-lg">
+                    {partImage && (
+                      <Image
+                        src={partImage.imageUrl}
+                        alt={part.name}
+                        width={200}
+                        height={150}
+                        className="rounded-lg w-full aspect-[4/3] object-contain p-2"
+                        data-ai-hint={partImage.imageHint}
+                      />
+                    )}
+                  </div>
+                  <div className="pt-3">
+                    <h3 className="font-bold text-sm truncate">{part.name}</h3>
+                    <p className="text-xs text-muted-foreground truncate">{part.compatibility}</p>
+                    <div className="flex items-center justify-between mt-2">
+                       <p className="font-bold text-md text-primary">${part.price}</p>
+                      <Button size="icon" className="h-8 w-8 rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground">
+                        <ShoppingCart className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
       </main>
     </div>
   );

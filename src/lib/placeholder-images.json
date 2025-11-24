@@ -95,6 +95,30 @@
       "imageUrl": "https://images.unsplash.com/photo-1684208551873-64416367be50?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxDYWRpbGxhYyUyMEVzY2FsYWRlfGVufDB8fHx8MTc2MzY1Mzg5MHww&ixlib=rb-4.1.0&q=80&w=1080",
       "description": "Cadillac Escalade",
       "imageHint": "Cadillac Escalade"
+    },
+    {
+      "id": "part-oil-filter",
+      "imageUrl": "https://images.unsplash.com/photo-1517026575980-3e1e2dedeab4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYXIlMjBwYXJ0fGVufDB8fHx8MTc2Mzk3ODcwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Oil filter for a car",
+      "imageHint": "car part"
+    },
+    {
+      "id": "part-brake-pads",
+      "imageUrl": "https://images.unsplash.com/photo-1522598140461-ec9911e01c53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYXIlMjBwYXJ0fGVufDB8fHx8MTc2Mzk3ODcwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Set of brake pads",
+      "imageHint": "car part"
+    },
+    {
+      "id": "part-shock-absorber",
+      "imageUrl": "https://images.unsplash.com/photo-1606577924006-27d39b132ae2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjYXIlMjBwYXJ0fGVufDB8fHx8MTc2Mzk3ODcwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Car shock absorber",
+      "imageHint": "car part"
+    },
+    {
+      "id": "part-led-bulb",
+      "imageUrl": "https://images.unsplash.com/photo-1500741236341-1b7a0f91f1f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYXIlMjBsaWdodHxlbnwwfHx8fDE3NjM5Nzg3MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "LED headlight bulb",
+      "imageHint": "car light"
     }
   ]
 }
